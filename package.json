@@ -1,9 +1,9 @@
 {
-  "name": "estatus-digital",
+  "name": "optika-digital",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Landing de Estatus Digital con asistente y diagnóstico con IA (Gemini)",
+  "description": "Landing de Optika Digital con asistente y diagnóstico con IA (Gemini)",
   "scripts": {
     "dev": "node dev-server.mjs"
   },

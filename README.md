@@ -1,32 +1,41 @@
-# Estatus Digital — landing
+# Optika Digital — landing
 
 Landing de la agencia con asistente de chat y diagnóstico digital express con IA (Google Gemini).
-Sitio estático más tres funciones de servidor en `/api`, listo para Vercel. Sin dependencias.
+Sitio estático más tres funciones de servidor. Publica en **Cloudflare Pages** (recomendado) o en Vercel. Sin dependencias.
 
 ## Estructura
 
 | Ruta | Qué es |
 | --- | --- |
-| `index.html`, `privacidad.html` | Páginas |
-| `assets/css/styles.css` | Diseño (mobile first) |
-| `assets/js/config.js` | **Datos del negocio**: WhatsApp, correo, RUC, IDs de GA4 y Meta Pixel |
-| `assets/js/main.js` | Interacción: chat, diagnóstico, portafolio, formularios, eventos |
-| `api/chat.js` | Asistente (Gemini) |
-| `api/diagnostico.js` | Diagnóstico con IA y guardado del lead |
-| `api/lead.js` | Formulario de contacto |
-| `api/_lib.js` | Planes y precios, validación, Gemini y envío de leads |
+| `public/` | Lo que se publica: `index.html`, `privacidad.html`, `assets/`, `robots.txt`, `sitemap.xml`, `_headers` |
+| `public/assets/js/config.js` | **Datos del negocio**: WhatsApp, correo, RUC, IDs de GA4 y Meta Pixel |
+| `public/assets/js/main.js` | Interacción: chat, diagnóstico, portafolio, formularios, eventos |
+| `lib/core.js` | Lógica del chat, el diagnóstico y los leads (planes y precios, validación, Gemini) |
+| `functions/api/*.js` | Funciones para Cloudflare Pages (`/api/chat`, `/api/diagnostico`, `/api/lead`) |
+| `api/*.js` | Las mismas funciones para Vercel |
+| `dev-server.mjs` | Servidor local |
 
 ## Variables de entorno (en el hosting, nunca en el código)
 
 | Variable | Obligatoria | Uso |
 | --- | --- | --- |
-| `GEMINI_API_KEY` | Sí, para la IA | Clave gratuita de Google AI Studio |
+| `GEMINI_API_KEY` | Sí, para la IA | Clave gratuita de Google AI Studio. Guardarla como **secreto** |
 | `GEMINI_MODEL` | No | Por defecto `gemini-flash-latest` |
 | `LEADS_WEBHOOK_URL` | Recomendada | URL que recibe cada lead en JSON (por ejemplo, Google Apps Script) |
 
 Sin `GEMINI_API_KEY` la web sigue funcionando: el chat responde con respuestas predefinidas y el
 diagnóstico se calcula por reglas. Sin `LEADS_WEBHOOK_URL` los leads solo quedan en los registros
 de las funciones (líneas `[LEAD]`).
+
+## Publicar en Cloudflare Pages
+
+1. Cloudflare > Workers y Pages > Crear > Pages > Conectar con Git, y elige este repositorio.
+2. Rama de producción: `main`. Comando de compilación: ninguno. Directorio de salida: `public`.
+3. Configuración > Variables y secretos: agrega `GEMINI_API_KEY` (secreto) y, si quieres, `LEADS_WEBHOOK_URL`.
+4. Dominios personalizados: agrega `optikadigital.com`. Cloudflare crea el registro DNS solo si el dominio está en tu cuenta.
+5. Cada push a `main` se publica solo en uno o dos minutos.
+
+Para el correo `contacto@optikadigital.com`: Cloudflare > Correo electrónico > Email Routing, y reenvía a tu Gmail.
 
 ### Guardar los leads en Google Sheets
 
@@ -47,10 +56,9 @@ function doPost(e) {
 2. Implementar > Nueva implementación > Aplicación web, con acceso "Cualquier usuario".
 3. Copia la URL en la variable `LEADS_WEBHOOK_URL`.
 
-## Publicar en Vercel
+## Publicar en Vercel (alternativa)
 
-1. Importa este repositorio en Vercel (framework: Other, sin comando de build).
-2. Agrega las variables de entorno y despliega.
+Importa el repositorio (framework: Other, sin comando de build). `vercel.json` ya apunta a `public/`.
 
 ## Desarrollo local
 
@@ -60,7 +68,7 @@ GEMINI_API_KEY=tu_clave npm run dev   # http://localhost:3000
 
 ## Pendientes antes de lanzar
 
-- Completar `assets/js/config.js` (WhatsApp, correo, RUC, GA4, Meta Pixel).
-- Reemplazar `estatusdigital.pe` en `robots.txt` y `sitemap.xml` por el dominio definitivo.
+- Completar `public/assets/js/config.js` (WhatsApp, correo, RUC, GA4, Meta Pixel). Hoy el WhatsApp es un número de relleno.
+- Logo provisional (lente ámbar): reemplazar por el logo definitivo de Optika Digital cuando exista.
 - Cambiar testimonios y casos de ejemplo por reales (`index.html` y `CASOS` en `main.js`).
 - Revisar las respuestas de preguntas frecuentes y la política de privacidad (borrador).

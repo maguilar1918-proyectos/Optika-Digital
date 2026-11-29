@@ -1,4 +1,4 @@
-/* Estatus Digital — interacción de la landing */
+/* Optika Digital — interacción de la landing */
 (() => {
   "use strict";
   const CFG = window.ED_CONFIG || {};
@@ -313,7 +313,7 @@
 
     function pintar(r, d) {
       const nivel = r.puntaje >= 70 ? "Presencia sólida" : r.puntaje >= 45 ? "Presencia en desarrollo" : "Presencia por construir";
-      const msg = `Hola Estatus Digital, soy ${d.nombre}. Hice el diagnóstico digital express: puntaje ${r.puntaje}/100, plan recomendado ${r.planNombre}. Quiero mi auditoría completa y una cotización.`;
+      const msg = `Hola Optika Digital, soy ${d.nombre}. Hice el diagnóstico digital express: puntaje ${r.puntaje}/100, plan recomendado ${r.planNombre}. Quiero mi auditoría completa y una cotización.`;
       res.innerHTML = `
         <div class="res">
           <div class="res__top">
@@ -412,7 +412,7 @@
       btn.setAttribute("aria-expanded", "true");
       if (!saludado) {
         saludado = true;
-        burbuja("¡Hola! Soy el asistente de Estatus Digital. Puedo ayudarte a elegir un plan, contarte precios y plazos, o explicarte qué incluye cada servicio. ¿Qué necesitas saber?", "a");
+        burbuja("¡Hola! Soy el asistente de Optika Digital. Puedo ayudarte a elegir un plan, contarte precios y plazos, o explicarte qué incluye cada servicio. ¿Qué necesitas saber?", "a");
       }
       if (matchMedia("(min-width: 640px)").matches) input.focus();
     };

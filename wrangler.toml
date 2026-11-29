@@ -1,0 +1,4 @@
+# Configuración de Cloudflare Pages (sin paso de compilación: se publica la carpeta public/ y las funciones de functions/).
+name = "optika-digital"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "public"

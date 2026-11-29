@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const raiz = fileURLToPath(new URL(".", import.meta.url));
+const raiz = fileURLToPath(new URL("./public/", import.meta.url));
 const puerto = Number(process.env.PORT) || 3000;
 const tipos = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
@@ -39,4 +39,4 @@ createServer(async (req, res) => {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("No encontrado");
   }
-}).listen(puerto, () => console.log(`Estatus Digital en http://localhost:${puerto}`));
+}).listen(puerto, () => console.log(`Optika Digital en http://localhost:${puerto}`));
