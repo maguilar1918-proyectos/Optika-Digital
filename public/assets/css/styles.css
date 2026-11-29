@@ -98,9 +98,11 @@ fieldset { border: 0; min-width: 0; }
   border: 1px solid transparent; border-radius: 99px; transition: background .3s, border-color .3s, backdrop-filter .3s;
 }
 .nav.is-stuck .nav__in { background: rgba(10, 12, 14, .72); border-color: var(--line); backdrop-filter: blur(16px) saturate(1.4); }
-.logo { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; font: 800 1.18rem/1 "Plus Jakarta Sans", var(--sans); letter-spacing: -.035em; }
-.logo__mark { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 4px 14px rgba(245, 158, 11, .35)); }
-.logo__txt em { font-style: normal; color: var(--blue); }
+.logo { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; }
+.logo__mark { width: 38px; aspect-ratio: 1600 / 1557; height: auto; flex: none; }
+.logo__txt { display: grid; line-height: 1; font-family: "Montserrat", var(--sans); text-transform: uppercase; }
+.logo__txt b { font-weight: 500; font-size: 1.12rem; letter-spacing: .3em; color: #fff; margin-right: -.3em; }
+.logo__txt i { font-style: normal; font-weight: 500; font-size: .62rem; letter-spacing: .5em; color: var(--lime); margin-top: .5rem; }
 @keyframes ping { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.9); opacity: 0; } }
 
 .nav__links {
@@ -574,7 +576,7 @@ body.chat-open .fab { opacity: 0; pointer-events: none; }
 
 .chat { position: fixed; z-index: 90; inset: 0; display: flex; flex-direction: column; background: #0c1220; animation: sheet .4s var(--ease); height: 100dvh; }
 @keyframes sheet { from { opacity: 0; transform: translateY(30px); } }
-.chat__head .logo__mark { width: 34px; height: 34px; }
+.chat__head .logo__mark { width: 34px; }
 .chat__head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px 20px; border-bottom: 1px solid var(--line); }
 .chat__head div { flex: 1; line-height: 1.25; }
 .chat__head b { display: block; font-size: .98rem; font-weight: 600; letter-spacing: -.02em; }

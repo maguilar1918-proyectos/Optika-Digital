@@ -7,6 +7,7 @@ Sitio estático más tres funciones de servidor. Publica en **Cloudflare Pages**
 
 | Ruta | Qué es |
 | --- | --- |
+| `brand/` | Archivos originales del kit de marca (logos e icono) |
 | `public/` | Lo que se publica: `index.html`, `privacidad.html`, `assets/`, `robots.txt`, `sitemap.xml`, `_headers` |
 | `public/assets/js/config.js` | **Datos del negocio**: WhatsApp, correo, RUC, IDs de GA4 y Meta Pixel |
 | `public/assets/js/main.js` | Interacción: chat, diagnóstico, portafolio, formularios, eventos |
@@ -69,6 +70,5 @@ GEMINI_API_KEY=tu_clave npm run dev   # http://localhost:3000
 ## Pendientes antes de lanzar
 
 - Completar `public/assets/js/config.js` (WhatsApp, correo, RUC, GA4, Meta Pixel). Hoy el WhatsApp es un número de relleno.
-- Logo provisional (lente ámbar): reemplazar por el logo definitivo de Optika Digital cuando exista.
 - Cambiar testimonios y casos de ejemplo por reales (`index.html` y `CASOS` en `main.js`).
 - Revisar las respuestas de preguntas frecuentes y la política de privacidad (borrador).
