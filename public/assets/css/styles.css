@@ -559,6 +559,9 @@ fieldset { border: 0; min-width: 0; }
 .foot__tag { color: var(--muted); margin-top: 12px; max-width: 34ch; font-size: .94rem; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .94rem; }
 .foot nav a { color: var(--muted); transition: color .2s; } .foot nav a:hover { color: var(--text); }
+.foot__social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.foot__social a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 99px; font-size: .88rem; color: var(--text); transition: border-color .2s, background .2s, color .2s; }
+.foot__social a:hover { border-color: var(--lime); color: var(--lime); }
 .foot__legal { font-size: .82rem; color: var(--dim); display: grid; gap: 4px; }
 .foot__legal a { text-decoration: underline; text-underline-offset: 3px; color: var(--muted); }
 @media (min-width: 900px) { .foot { padding-bottom: 56px; } .foot__in { grid-template-columns: 1.2fr 1fr 1.2fr; } .foot nav { flex-direction: column; flex-wrap: nowrap; gap: 8px; } }

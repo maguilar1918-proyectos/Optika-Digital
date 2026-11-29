@@ -56,6 +56,28 @@
     else if (el.dataset.cfg === "whatsappVisible") el.textContent = "";
   });
   if (!CFG.ruc) $$("[data-ruc]").forEach((el) => { el.hidden = true; });
+
+  /* Redes sociales: solo se muestran las que tienen enlace en config.js */
+  const NOMBRES_REDES = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn", youtube: "YouTube" };
+  const cajaRedes = $("#social");
+  if (cajaRedes) {
+    const enlaces = Object.entries(NOMBRES_REDES)
+      .filter(([k]) => CFG.redes && /^https:\/\//i.test(String(CFG.redes[k] || "").trim()))
+      .map(([k, nombre]) => {
+        const a = document.createElement("a");
+        a.href = CFG.redes[k].trim();
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = nombre;
+        a.setAttribute("aria-label", `Optika Digital en ${nombre}`);
+        a.dataset.ev = "click_red_" + k;
+        return a;
+      });
+    if (enlaces.length) {
+      enlaces.forEach((a) => cajaRedes.appendChild(a));
+      cajaRedes.hidden = false;
+    }
+  }
   $$("[data-mail]").forEach((a) => { if (CFG.email) a.href = "mailto:" + CFG.email; });
   const y = $("#year");
   if (y) y.textContent = new Date().getFullYear();
