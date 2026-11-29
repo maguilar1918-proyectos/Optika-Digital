@@ -5,5 +5,5 @@ window.ED_CONFIG = {
   email: "contacto@optikadigital.com",// PENDIENTE: crear este correo con Email Routing en Cloudflare
   ruc: "",                        // PENDIENTE: RUC. Vacío = no se muestra en la web
   ga4: "",                        // ID de Google Analytics 4 (G-XXXXXXX). Vacío = no se carga
-  metaPixel: ""                   // ID del Meta Pixel. Vacío = no se carga
+  metaPixel: "29876377568637084"  // ID del Meta Pixel. Vacío = no se carga
 };
