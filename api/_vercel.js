@@ -10,7 +10,7 @@ export async function responder(fn, req, res) {
   if (process.env.LEADS_LOCAL_FILE) {
     env.onLead = (registro) => appendFile(process.env.LEADS_LOCAL_FILE, JSON.stringify(registro) + "\n");
   }
-  const r = await fn({ metodo: req.method, body, ip, env });
+  const r = await fn({ metodo: req.method, body, ip, env, query: req.query || {} });
   if (r.allow) res.setHeader("Allow", r.allow);
   res.setHeader("Cache-Control", "no-store");
   res.status(r.status).json(r.body);
