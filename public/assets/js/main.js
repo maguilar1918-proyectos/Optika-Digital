@@ -55,6 +55,7 @@
     if (v && v !== "Por definir") el.textContent = v;
     else if (el.dataset.cfg === "whatsappVisible") el.textContent = "";
   });
+  if (!CFG.ruc) $$("[data-ruc]").forEach((el) => { el.hidden = true; });
   $$("[data-mail]").forEach((a) => { if (CFG.email) a.href = "mailto:" + CFG.email; });
   const y = $("#year");
   if (y) y.textContent = new Date().getFullYear();

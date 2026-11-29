@@ -27,7 +27,7 @@
   <p class="fine">Borrador pendiente de revisión legal. Última actualización: noviembre de 2026.</p>
 
   <h2>1. Quién es responsable de tus datos</h2>
-  <p>Optika Digital, con RUC <span data-cfg="ruc">por definir</span> y domicilio en Lima, Perú, es titular del banco de datos personales en el que se almacena la información que nos entregas a través de este sitio web.</p>
+  <p>Optika Digital<span data-ruc>, con RUC <span data-cfg="ruc"></span>,</span> con domicilio en Lima, Perú, es titular del banco de datos personales en el que se almacena la información que nos entregas a través de este sitio web.</p>
 
   <h2>2. Qué datos recopilamos</h2>
   <ul>
@@ -70,6 +70,7 @@
     var v = (window.ED_CONFIG || {})[el.dataset.cfg];
     if (v && v !== "Por definir") el.textContent = v;
   });
+  if (!(window.ED_CONFIG || {}).ruc) document.querySelectorAll("[data-ruc]").forEach(function (el) { el.hidden = true; });
   document.querySelectorAll("[data-mail]").forEach(function (a) {
     if ((window.ED_CONFIG || {}).email) a.href = "mailto:" + window.ED_CONFIG.email;
   });
