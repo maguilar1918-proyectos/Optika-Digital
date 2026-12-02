@@ -12,7 +12,7 @@ Sitio estático más tres funciones de servidor. Publica en **Cloudflare Pages**
 | `public/assets/js/config.js` | **Datos del negocio**: WhatsApp, correo, RUC, IDs de GA4 y Meta Pixel |
 | `public/assets/js/main.js` | Interacción: chat, diagnóstico, portafolio, formularios, eventos |
 | `lib/core.js` | Lógica del chat, el diagnóstico y los leads (planes y precios, validación, Gemini) |
-| `functions/api/*.js` | Funciones para Cloudflare Pages (`/api/chat`, `/api/diagnostico`, `/api/lead`) |
+| `functions/api/*.js` | Funciones para Cloudflare Pages (`/api/diagnostico`, `/api/lead`, `/api/estado`) |
 | `api/*.js` | Las mismas funciones para Vercel |
 | `dev-server.mjs` | Servidor local |
 
@@ -24,9 +24,17 @@ Sitio estático más tres funciones de servidor. Publica en **Cloudflare Pages**
 | `GEMINI_MODEL` | No | Por defecto `gemini-flash-latest` |
 | `LEADS_WEBHOOK_URL` | Recomendada | URL que recibe cada lead en JSON (por ejemplo, Google Apps Script) |
 
-Sin `GEMINI_API_KEY` la web sigue funcionando: el chat responde con respuestas predefinidas y el
-diagnóstico se calcula por reglas. Sin `LEADS_WEBHOOK_URL` los leads solo quedan en los registros
-de las funciones (líneas `[LEAD]`).
+Sin `GEMINI_API_KEY` la web sigue funcionando: el diagnóstico se calcula por reglas. Sin
+`LEADS_WEBHOOK_URL` los leads del formulario y del diagnóstico solo quedan en los registros de las
+funciones (líneas `[LEAD]`).
+
+## El chat (agente de n8n)
+
+El chat de la web habla directamente con el agente publicado en n8n: la dirección está en
+`chatUrl` de `public/assets/js/config.js`. Se envía `{ action: "sendMessage", sessionId, chatInput }` y la
+respuesta llega en `output`. Las respuestas, la memoria y el guardado de las conversaciones (hoja de Google
+propia de n8n, distinta de la Hoja 1 de leads) se manejan en n8n. Los orígenes permitidos en n8n deben ser
+`https://optikadigital.com` y `https://www.optikadigital.com`. Si n8n no responde, el chat invita a escribir por WhatsApp.
 
 ## Publicar en Cloudflare Pages
 

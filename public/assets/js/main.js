@@ -402,23 +402,14 @@
     });
   }
 
-  /* ---------- Asistente de chat ---------- */
+  /* ---------- Asistente de chat (conectado al agente de n8n) ---------- */
   const chat = $("#chat");
   if (chat) {
     const btn = $("#chatBtn"), log = $("#chatLog"), form = $("#chatForm"), input = $("#chatIn"), sugs = $("#chatSugs");
-    const historial = [];
     let ocupado = false, saludado = false;
 
-    // Respuestas de respaldo si la IA no está disponible.
-    const LOCAL = [
-      [/(precio|cuesta|costo|cuánto|cuanto|tarifa|inversi)/i, "Nuestros precios referenciales: Landing Express desde S/ 500, Landing Estándar desde S/ 1,000, Web Premium con IA desde S/ 2,500, Web Corporativa desde S/ 3,500 y Auditoría Digital 360 desde S/ 300. El monto final depende del alcance. ¿Te cotizamos por WhatsApp?"],
-      [/(tiempo|plazo|demora|entrega|días|dias|cuándo|cuando)/i, "Los plazos van de 2 a 3 días para una Landing Express, 4 a 5 para una Landing Estándar, 7 a 10 para una Web Premium con IA y 10 a 15 para una Web Corporativa, desde que recibimos tu información."],
-      [/(auditor|diagn)/i, "La Auditoría Digital 360 revisa SEO técnico, contenidos, experiencia de usuario y conversión de tu web, con un plan de acción priorizado. El primer diagnóstico es gratis: puedes hacerlo ahora en la sección Diagnóstico IA o pedirlo por WhatsApp."],
-      [/(plan|conviene|recom|cuál|cual)/i, "Si recién empiezas, una Landing Express o Estándar suele bastar. Si quieres diferenciarte de tu competencia, la Web Premium con IA. Si tienes varias líneas de servicio, la Web Corporativa. El diagnóstico express de esta página te da una recomendación en 2 minutos."],
-      [/(dominio|hosting|manten)/i, "Te ayudamos a registrar el dominio a tu nombre y a publicar la web. El mantenimiento mensual es opcional, de S/ 100 a S/ 250, e incluye hosting, cambios menores y SEO local."],
-      [/(pago|factura|boleta|yape|transfer)/i, "Emitimos comprobante de pago. La forma de pago se acuerda en la propuesta, antes de empezar. El equipo te lo confirma por WhatsApp."],
-    ];
-    const respuestaLocal = (t) => (LOCAL.find(([re]) => re.test(t)) || [0, "En este momento no puedo responder con detalle. Escríbenos por WhatsApp y una persona del equipo te atiende, o prueba el diagnóstico digital express de esta página."])[1];
+    // Un identificador distinto por visitante. Se mantiene mientras la página siga abierta y no se guarda en el navegador.
+    const idSesion = "web-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
 
     const burbuja = (texto, quien) => {
       const d = document.createElement("div");
@@ -429,13 +420,25 @@
       return d;
     };
 
+    const botonWhatsApp = () => {
+      const a = document.createElement("a");
+      a.className = "btn btn--wa btn--sm msg-cta";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.href = waUrl("Hola Optika Digital, estuve en el chat de la web y quiero que me atiendan.");
+      a.innerHTML = '<svg><use href="#i-wa"/></svg>Escribir por WhatsApp';
+      a.dataset.ev = "cta_chat_whatsapp_respaldo";
+      log.appendChild(a);
+      log.scrollTop = log.scrollHeight;
+    };
+
     const abrir = () => {
       chat.hidden = false;
       document.body.classList.add("chat-open");
       btn.setAttribute("aria-expanded", "true");
       if (!saludado) {
         saludado = true;
-        burbuja("¡Hola! Soy el asistente de Optika Digital. Puedo ayudarte a elegir un plan, contarte precios y plazos, o explicarte qué incluye cada servicio. ¿Qué necesitas saber?", "a");
+        burbuja("Hola, soy el asistente virtual de OPTIKA DIGITAL. ¿A qué se dedica tu negocio?", "a");
       }
       if (matchMedia("(min-width: 640px)").matches) input.focus();
     };
@@ -450,24 +453,44 @@
     $$("[data-open-chat]").forEach((b) => b.addEventListener("click", abrir));
     addEventListener("keydown", (e) => e.key === "Escape" && !chat.hidden && cerrar());
 
+    // Envía el mensaje al agente de n8n y devuelve su respuesta (campo "output").
+    async function preguntarAlAgente(texto) {
+      if (!CFG.chatUrl) throw new Error("sin_url");
+      const control = new AbortController();
+      const reloj = setTimeout(() => control.abort(), 45000);
+      try {
+        const r = await fetch(CFG.chatUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "sendMessage", sessionId: idSesion, chatInput: texto }),
+          signal: control.signal,
+        });
+        if (!r.ok) throw new Error("http_" + r.status);
+        const j = await r.json();
+        const salida = String(j.output || "").replace(/\[(ESCALAR_HUMANO|LEAD_CALIENTE|NO_INTERESADO)\]/g, "").trim();
+        if (!salida) throw new Error("vacio");
+        return salida;
+      } finally {
+        clearTimeout(reloj);
+      }
+    }
+
     async function preguntar(texto) {
-      texto = texto.trim();
+      texto = texto.trim().slice(0, 500);
       if (!texto || ocupado) return;
       ocupado = true;
       sugs.hidden = true;
       burbuja(texto, "u");
-      historial.push({ rol: "usuario", texto });
       track("chat_mensaje");
       const espera = burbuja("", "a");
       espera.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
-      let respuesta;
       try {
-        respuesta = (await post("/api/chat", { mensajes: historial })).respuesta;
+        espera.textContent = await preguntarAlAgente(texto);
       } catch (e) {
-        respuesta = e.estado === 429 ? e.message : respuestaLocal(texto);
+        const numero = CFG.whatsappVisible && CFG.whatsappVisible !== "Por definir" ? ` al ${CFG.whatsappVisible}` : "";
+        espera.textContent = `En este momento no puedo responderte por aquí. Escríbenos por WhatsApp${numero} y te atendemos enseguida.`;
+        botonWhatsApp();
       }
-      espera.textContent = respuesta;
-      historial.push({ rol: "asistente", texto: respuesta });
       log.scrollTop = log.scrollHeight;
       ocupado = false;
     }

@@ -6,6 +6,8 @@ window.ED_CONFIG = {
   ruc: "",                        // PENDIENTE: RUC. Vacío = no se muestra en la web
   ga4: "",                        // ID de Google Analytics 4 (G-XXXXXXX). Vacío = no se carga
   metaPixel: "29876377568637084", // ID del Meta Pixel. Vacío = no se carga
+  // Dirección pública del chat conectado al agente de n8n. Vacío = el chat avisa que escriban por WhatsApp.
+  chatUrl: "https://optikadigital.app.n8n.cloud/webhook/9a6bd82f-d6d8-464b-a877-051e1f5b907b/chat",
   // Enlaces de redes sociales. Solo se muestran las que tengan enlace (ej. "https://www.facebook.com/optikadigital").
   redes: {
     facebook: "",
