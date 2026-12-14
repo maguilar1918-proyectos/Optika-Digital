@@ -26,8 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Montserrat:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=5">
-<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/css/styles.css?v=6">
+<script src="assets/js/boot.js"></script>
 
 <script type="application/ld+json">
 {
@@ -37,14 +37,18 @@
   "description": "Agencia peruana de herramientas digitales: landing pages, webs premium con IA, webs corporativas y auditorías digitales 360.",
   "areaServed": { "@type": "Country", "name": "Perú" },
   "address": { "@type": "PostalAddress", "addressLocality": "Lima", "addressCountry": "PE" },
-  "priceRange": "S/ 300 - S/ 6,000",
-  "makesOffer": [
-    { "@type": "Offer", "name": "Landing Express", "priceCurrency": "PEN", "price": "500" },
-    { "@type": "Offer", "name": "Landing Estándar", "priceCurrency": "PEN", "price": "1000" },
-    { "@type": "Offer", "name": "Web Premium con IA", "priceCurrency": "PEN", "price": "2500" },
-    { "@type": "Offer", "name": "Web Corporativa Multi-página", "priceCurrency": "PEN", "price": "3500" },
-    { "@type": "Offer", "name": "Auditoría Digital 360", "priceCurrency": "PEN", "price": "300" }
-  ]
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicios de Optika Digital",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landing page" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Premium con IA" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web corporativa" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Auditoría Digital 360" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO y publicidad en Google" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mantenimiento y soporte" } }
+    ]
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -52,13 +56,13 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "¿Cuánto cuesta una web y cómo se paga?", "acceptedAnswer": { "@type": "Answer", "text": "Depende del plan: una Landing Express va desde S/ 500 y una Web Premium con IA desde S/ 2,500. El precio final se define en la propuesta según el alcance. La forma de pago se acuerda en la propuesta, antes de empezar." } },
+    { "@type": "Question", "name": "¿Cuánto cuesta una web y cómo se paga?", "acceptedAnswer": { "@type": "Answer", "text": "Una landing parte desde S/ 500. Las webs con IA y las webs corporativas se cotizan según lo que tu negocio necesita, y siempre recibes una propuesta clara y por escrito antes de empezar. La forma de pago se acuerda en esa propuesta." } },
     { "@type": "Question", "name": "¿En cuánto tiempo está lista mi web?", "acceptedAnswer": { "@type": "Answer", "text": "Una Landing Express toma de 2 a 3 días, una Landing Estándar de 4 a 5 días, una Web Premium con IA de 7 a 10 días y una Web Corporativa de 10 a 15 días, contados desde que recibimos tu información." } },
     { "@type": "Question", "name": "¿El dominio y el hosting están incluidos?", "acceptedAnswer": { "@type": "Answer", "text": "Te ayudamos a registrar el dominio a tu nombre y a dejar la web publicada. El costo anual del dominio y del hosting se detalla aparte en la propuesta, o puedes incluirlos en el plan de mantenimiento mensual." } },
     { "@type": "Question", "name": "¿Qué necesito entregar para empezar?", "acceptedAnswer": { "@type": "Answer", "text": "Tu logo, una descripción de tus servicios, fotos si las tienes y tus datos de contacto. Si no tienes textos, los redactamos por ti a partir de una conversación corta." } },
     { "@type": "Question", "name": "¿Puedo editar la web después?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. La web es tuya. Puedes pedirnos los cambios dentro del plan de mantenimiento o encargarlos a quien prefieras: te entregamos los archivos y accesos." } },
     { "@type": "Question", "name": "¿Qué incluye la Auditoría Digital 360?", "acceptedAnswer": { "@type": "Answer", "text": "Una revisión de SEO técnico, contenidos, experiencia de usuario y conversión de tu web actual, con hallazgos ordenados por prioridad y un plan de acción. El primer diagnóstico es gratuito." } },
-    { "@type": "Question", "name": "¿Ofrecen mantenimiento?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, es opcional. El plan mensual va de S/ 100 a S/ 250 e incluye hosting, cambios menores y SEO local." } },
+    { "@type": "Question", "name": "¿Ofrecen mantenimiento?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, es opcional. Incluye hosting, cambios menores y SEO local, y se cotiza según lo que necesites." } },
     { "@type": "Question", "name": "¿Emiten factura o boleta?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, emitimos comprobante de pago por todos nuestros servicios." } },
     { "@type": "Question", "name": "¿Atienden fuera de Lima?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Trabajamos de forma remota con negocios de todo el Perú: coordinamos por WhatsApp y videollamada." } }
   ]
@@ -89,7 +93,7 @@
       <svg class="logo__mark" viewBox="0 0 1600 1557" aria-hidden="true"><use href="#logo-od"/></svg><span class="logo__txt"><b>OPTIKA</b><i>DIGITAL</i></span>
     </a>
     <nav class="nav__links" id="menu" aria-label="Principal">
-      <a href="#servicios">Planes</a>
+      <a href="#servicios">Servicios</a>
       <a href="#ventajas">Ventajas</a>
       <a href="#proceso">Proceso</a>
       <a href="#portafolio">Portafolio</a>
@@ -117,11 +121,11 @@
     <div class="hero__copy">
       <p class="status"><span class="status__dot"></span><b>En línea</b> · Lima, Perú</p>
       <h1 class="h-xl">
-        <span class="line"><span>Tu negocio con la</span></span>
-        <span class="line"><span><em class="serif lime">presencia digital</em></span></span>
-        <span class="line"><span>que merece.</span></span>
+        <span class="line"><span>Webs con IA que</span></span>
+        <span class="line"><span><em class="serif lime">convierten visitas</em></span></span>
+        <span class="line"><span>en clientes.</span></span>
       </h1>
-      <p class="lead hero__lead">Diseñamos landing pages y webs premium con IA que convierten visitas en clientes. A medida, rápidas y listas en días, no en meses.</p>
+      <p class="lead hero__lead">Páginas rápidas, claras y pensadas para el celular, con un asistente que atiende a tus visitantes y te deja sus datos de contacto. A medida y listas en días, no en meses.</p>
       <div class="hero__ctas">
         <a class="btn btn--lime btn--lg" href="#diagnostico" data-ev="cta_hero_auditoria">Quiero mi auditoría gratis <svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost btn--lg" href="#contacto" data-wa="Hola Optika Digital, quiero una web para mi negocio." data-ev="cta_hero_whatsapp"><svg><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
@@ -235,84 +239,76 @@
   </div>
 </section>
 
-<!-- ============ PLANES ============ -->
+<!-- ============ SERVICIOS ============ -->
 <section class="sec sec--alt" id="servicios">
   <div class="wrap">
     <header class="sec__head rv">
-      <p class="eyebrow">Servicios y planes</p>
-      <h2 class="h-lg">Un plan para cada etapa <em class="serif lime">de tu negocio</em></h2>
-      <p class="lead">Precios referenciales en soles. El monto final se define en tu propuesta según el alcance real del proyecto.</p>
+      <p class="eyebrow">Servicios</p>
+      <h2 class="h-lg">Todo lo que tu negocio necesita para <em class="serif lime">conseguir clientes online</em></h2>
+      <p class="lead">Elige por dónde empezar. Te recomendamos la mejor opción según tu negocio, sin letra chica.</p>
     </header>
 
-    <div class="plans">
-      <article class="plan rv">
-        <header><h3>Landing Express</h3><p class="plan__for">Para existir en Google y validar antes de invertir más.</p></header>
-        <p class="plan__price"><small>desde</small> S/ 500</p>
-        <p class="plan__time"><span></span>Entrega en 2 a 3 días</p>
-        <ul class="ticks">
-          <li>1 página con 3 a 4 secciones</li>
-          <li>Inicio, servicios y contacto</li>
-          <li>Formulario simple</li>
-          <li>Diseño adaptado a celular</li>
-        </ul>
-        <a class="btn btn--ghost" href="#contacto" data-wa="Hola Optika Digital, me interesa la Landing Express. ¿Me pueden cotizar?" data-ev="cta_plan_express">Cotizar por WhatsApp</a>
+    <div class="svc-grid">
+      <article class="svc rv">
+        <span class="svc__n">01</span>
+        <h3>Landing que convierte</h3>
+        <p>Una página clara, rápida y pensada para el celular que convierte visitas en contactos, con formulario y botón de WhatsApp.</p>
+        <p class="svc__meta"><span class="svc__chip">Desde S/ 500</span>Entrega en 2 a 5 días</p>
+        <a class="svc__link" href="#contacto" data-wa="Hola Optika Digital, me interesa una landing page para mi negocio." data-ev="cta_servicio_landing">Hablemos <svg><use href="#i-arrow"/></svg></a>
       </article>
 
-      <article class="plan rv">
-        <header><h3>Landing Estándar</h3><p class="plan__for">La opción de la mayoría de consultoras y negocios de servicios.</p></header>
-        <p class="plan__price"><small>desde</small> S/ 1,000</p>
-        <p class="plan__time"><span></span>Entrega en 4 a 5 días</p>
-        <ul class="ticks">
-          <li>1 página con 5 a 7 secciones</li>
-          <li>Testimonios y preguntas frecuentes</li>
-          <li>Textos técnicos de tu rubro</li>
-          <li>Botón de WhatsApp</li>
-        </ul>
-        <a class="btn btn--ghost" href="#contacto" data-wa="Hola Optika Digital, me interesa la Landing Estándar. ¿Me pueden cotizar?" data-ev="cta_plan_estandar">Cotizar por WhatsApp</a>
+      <article class="svc svc--star rv">
+        <span class="svc__n">02</span>
+        <h3>Web Premium con IA</h3>
+        <p>Tu web con un asistente que atiende a tus visitantes y un diagnóstico que te deja sus datos de contacto, las 24 horas del día.</p>
+        <p class="svc__meta"><span class="svc__chip svc__chip--star">La más pedida</span>Entrega en 7 a 10 días</p>
+        <a class="svc__link" href="#contacto" data-wa="Hola Optika Digital, me interesa la Web Premium con IA. ¿Me cuentan más?" data-ev="cta_servicio_premium">Hablemos <svg><use href="#i-arrow"/></svg></a>
       </article>
 
-      <article class="plan plan--star rv">
-        <span class="plan__badge"><svg><use href="#i-spark"/></svg>La más recomendada</span>
-        <header><h3>Web Premium con IA</h3><p class="plan__for">Para diferenciarte con fuerza de tu competencia.</p></header>
-        <p class="plan__price"><small>desde</small> S/ 2,500</p>
-        <p class="plan__time"><span></span>Entrega en 7 a 10 días</p>
-        <ul class="ticks">
-          <li>Todo lo de la Landing Estándar</li>
-          <li>Herramienta con IA: diagnóstico, calculadora o cotizador</li>
-          <li>Asistente de chat que atiende a tus visitantes</li>
-          <li>Animaciones y diseño de alto impacto</li>
-          <li>Captura de contactos para tu equipo comercial</li>
-        </ul>
-        <a class="btn btn--lime" href="#contacto" data-wa="Hola Optika Digital, me interesa la Web Premium con IA. ¿Me pueden cotizar?" data-ev="cta_plan_premium">Cotizar por WhatsApp <svg><use href="#i-arrow"/></svg></a>
-        <p class="plan__note">Esta página es un ejemplo de este plan.</p>
+      <article class="svc rv">
+        <span class="svc__n">03</span>
+        <h3>Web corporativa</h3>
+        <p>Varias páginas, una por cada servicio, con estructura SEO para que te encuentren en Google y transmitas confianza.</p>
+        <p class="svc__meta">Entrega en 10 a 15 días</p>
+        <a class="svc__link" href="#contacto" data-wa="Hola Optika Digital, me interesa una web corporativa. ¿Me cuentan más?" data-ev="cta_servicio_corporativa">Hablemos <svg><use href="#i-arrow"/></svg></a>
       </article>
 
-      <article class="plan rv">
-        <header><h3>Web Corporativa</h3><p class="plan__for">Para empresas consolidadas con varias líneas de servicio.</p></header>
-        <p class="plan__price"><small>desde</small> S/ 3,500</p>
-        <p class="plan__time"><span></span>Entrega en 10 a 15 días</p>
-        <ul class="ticks">
-          <li>Varias páginas: inicio, servicios, nosotros, casos y contacto</li>
-          <li>Estructura SEO más amplia</li>
-          <li>Una página por cada servicio</li>
-          <li>Diseño a medida de tu marca</li>
-        </ul>
-        <a class="btn btn--ghost" href="#contacto" data-wa="Hola Optika Digital, me interesa la Web Corporativa Multi-página. ¿Me pueden cotizar?" data-ev="cta_plan_corporativa">Cotizar por WhatsApp</a>
+      <article class="svc rv">
+        <span class="svc__n">04</span>
+        <h3>Auditoría Digital 360</h3>
+        <p>Revisamos el SEO, la experiencia y la conversión de tu web actual y te damos un plan de acción priorizado. Tu primera auditoría inicial es gratis.</p>
+        <p class="svc__meta"><span class="svc__chip svc__chip--star">Primera gratis</span>Con informe y plan de acción</p>
+        <a class="svc__link" href="#diagnostico" data-ev="cta_servicio_auditoria">Pedir mi auditoría gratis <svg><use href="#i-arrow"/></svg></a>
       </article>
 
-      <article class="plan plan--wide rv">
-        <div>
-          <header><h3>Auditoría Digital 360</h3><p class="plan__for">¿Ya tienes web y no te trae clientes? Empieza por aquí.</p></header>
-          <ul class="ticks ticks--row">
-            <li>SEO técnico</li><li>Contenidos</li><li>Experiencia de usuario</li><li>Conversión</li><li>Plan de acción priorizado</li>
-          </ul>
-        </div>
-        <div class="plan__side">
-          <p class="plan__price"><small>desde</small> S/ 300</p>
-          <p class="plan__free">Primer diagnóstico <b>gratis</b></p>
-          <a class="btn btn--ghost" href="#diagnostico" data-ev="cta_plan_auditoria">Pedir mi auditoría gratis</a>
-        </div>
+      <article class="svc rv">
+        <span class="svc__n">05</span>
+        <h3>SEO y publicidad en Google</h3>
+        <p>Para que tus clientes te encuentren cuando buscan lo que ofreces: SEO técnico y local, y campañas de publicidad en Google.</p>
+        <p class="svc__meta">Se cotiza según tu negocio</p>
+        <a class="svc__link" href="#contacto" data-wa="Hola Optika Digital, me interesa el SEO y la publicidad en Google para mi negocio." data-ev="cta_servicio_seo">Hablemos <svg><use href="#i-arrow"/></svg></a>
       </article>
+
+      <article class="svc rv">
+        <span class="svc__n">06</span>
+        <h3>Mantenimiento y soporte</h3>
+        <p>Hosting, cambios menores y SEO local cada mes, para que tu web siga al día sin que tengas que preocuparte.</p>
+        <p class="svc__meta">Opcional y mensual</p>
+        <a class="svc__link" href="#contacto" data-wa="Hola Optika Digital, me interesa el mantenimiento mensual de mi web." data-ev="cta_servicio_mantenimiento">Hablemos <svg><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+
+    <p class="svc__note rv">La landing parte desde S/ 500. El resto se cotiza según tu negocio, y siempre recibes una propuesta clara y por escrito antes de empezar.</p>
+
+    <div class="cta-band rv">
+      <div>
+        <h3>¿No sabes por dónde empezar?</h3>
+        <p>Cuéntanos de tu negocio y te recomendamos el mejor camino.</p>
+      </div>
+      <div class="cta-band__btns">
+        <a class="btn btn--lime btn--lg" href="#contacto" data-wa="Hola Optika Digital, quiero hablar sobre mi negocio." data-ev="cta_servicios_hablemos"><svg><use href="#i-wa"/></svg>Hablemos</a>
+        <a class="btn btn--ghost btn--lg" href="#diagnostico" data-ev="cta_servicios_auditoria">Quiero mi auditoría gratis</a>
+      </div>
     </div>
   </div>
 </section>
@@ -556,6 +552,21 @@
   </div>
 </section>
 
+<!-- ============ CTA ============ -->
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="cta-band rv">
+      <div>
+        <h3>¿Hablamos de tu proyecto?</h3>
+        <p>Te respondemos por WhatsApp y te proponemos el siguiente paso, sin compromiso.</p>
+      </div>
+      <div class="cta-band__btns">
+        <a class="btn btn--lime btn--lg" href="#contacto" data-wa="Hola Optika Digital, quiero hablar de mi proyecto." data-ev="cta_banda_hablemos"><svg><use href="#i-wa"/></svg>Hablemos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section class="sec sec--alt" id="faq">
   <div class="wrap faq">
@@ -566,13 +577,13 @@
       <button class="btn btn--ghost" type="button" data-open-chat data-ev="cta_faq_chat"><svg><use href="#i-chat"/></svg>Preguntar al asistente</button>
     </header>
     <div class="faq__list rv">
-      <details><summary>¿Cuánto cuesta una web y cómo se paga?<svg><use href="#i-plus"/></svg></summary><p>Depende del plan: una Landing Express va desde S/ 500 y una Web Premium con IA desde S/ 2,500. El precio final se define en la propuesta según el alcance. La forma de pago se acuerda en la propuesta, antes de empezar.</p></details>
+      <details><summary>¿Cuánto cuesta una web y cómo se paga?<svg><use href="#i-plus"/></svg></summary><p>Una landing parte desde S/ 500. Las webs con IA y las webs corporativas se cotizan según lo que tu negocio necesita, y siempre recibes una propuesta clara y por escrito antes de empezar. La forma de pago se acuerda en esa propuesta.</p></details>
       <details><summary>¿En cuánto tiempo está lista mi web?<svg><use href="#i-plus"/></svg></summary><p>Una Landing Express toma de 2 a 3 días, una Landing Estándar de 4 a 5 días, una Web Premium con IA de 7 a 10 días y una Web Corporativa de 10 a 15 días, contados desde que recibimos tu información.</p></details>
       <details><summary>¿El dominio y el hosting están incluidos?<svg><use href="#i-plus"/></svg></summary><p>Te ayudamos a registrar el dominio a tu nombre y a dejar la web publicada. El costo anual del dominio y del hosting se detalla aparte en la propuesta, o puedes incluirlos en el plan de mantenimiento mensual.</p></details>
       <details><summary>¿Qué necesito entregar para empezar?<svg><use href="#i-plus"/></svg></summary><p>Tu logo, una descripción de tus servicios, fotos si las tienes y tus datos de contacto. Si no tienes textos, los redactamos por ti a partir de una conversación corta.</p></details>
       <details><summary>¿Puedo editar la web después?<svg><use href="#i-plus"/></svg></summary><p>Sí. La web es tuya. Puedes pedirnos los cambios dentro del plan de mantenimiento o encargarlos a quien prefieras: te entregamos los archivos y accesos.</p></details>
       <details><summary>¿Qué incluye la Auditoría Digital 360?<svg><use href="#i-plus"/></svg></summary><p>Una revisión de SEO técnico, contenidos, experiencia de usuario y conversión de tu web actual, con hallazgos ordenados por prioridad y un plan de acción. El primer diagnóstico es gratuito.</p></details>
-      <details><summary>¿Ofrecen mantenimiento?<svg><use href="#i-plus"/></svg></summary><p>Sí, es opcional. El plan mensual va de S/ 100 a S/ 250 e incluye hosting, cambios menores y SEO local.</p></details>
+      <details><summary>¿Ofrecen mantenimiento?<svg><use href="#i-plus"/></svg></summary><p>Sí, es opcional. Incluye hosting, cambios menores y SEO local, y se cotiza según lo que necesites.</p></details>
       <details><summary>¿Emiten factura o boleta?<svg><use href="#i-plus"/></svg></summary><p>Sí, emitimos comprobante de pago por todos nuestros servicios.</p></details>
       <details><summary>¿Atienden fuera de Lima?<svg><use href="#i-plus"/></svg></summary><p>Sí. Trabajamos de forma remota con negocios de todo el Perú: coordinamos por WhatsApp y videollamada.</p></details>
     </div>
@@ -628,7 +639,7 @@
       <div class="foot__social" id="social" aria-label="Redes sociales" hidden></div>
     </div>
     <nav aria-label="Pie de página">
-      <a href="#servicios">Planes</a><a href="#proceso">Proceso</a><a href="#portafolio">Portafolio</a><a href="#diagnostico">Diagnóstico IA</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a>
+      <a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#portafolio">Portafolio</a><a href="#diagnostico">Diagnóstico IA</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a>
     </nav>
     <div class="foot__legal">
       <p><span data-ruc>RUC: <span data-cfg="ruc"></span> · </span>Lima, Perú</p>
@@ -663,7 +674,7 @@
   <a class="chat__wa" href="#contacto" data-wa="Hola Optika Digital, estuve conversando con su asistente y quiero una cotización." data-ev="cta_chat_whatsapp"><svg><use href="#i-wa"/></svg>Hablar con una persona por WhatsApp</a>
 </section>
 
-<script src="assets/js/config.js?v=5"></script>
-<script src="assets/js/main.js?v=5" defer></script>
+<script src="assets/js/config.js?v=6"></script>
+<script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>
