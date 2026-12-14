@@ -245,6 +245,98 @@
     b.style.setProperty("--py", e.clientY - r.top + "px");
   }));
 
+  /* ---------- Efectos: progreso, foco de luz, titulares, cifras, inclinación y botones magnéticos ---------- */
+  const finos = matchMedia("(pointer: fine)").matches;
+  const barra = $("#progreso");
+  if (barra) {
+    const avance = () => {
+      const alto = document.documentElement.scrollHeight - innerHeight;
+      barra.style.setProperty("--sp", alto > 0 ? Math.min(1, scrollY / alto).toFixed(4) : 0);
+    };
+    avance();
+    addEventListener("scroll", avance, { passive: true });
+    addEventListener("resize", avance);
+  }
+
+  if (!reduce) {
+    // Titulares: cada palabra entra con un pequeño retraso
+    const partirPalabras = (el) => {
+      let i = 0;
+      const recorrer = (nodo) => {
+        [...nodo.childNodes].forEach((n) => {
+          if (n.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach((t) => {
+              if (!t) return;
+              if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t));
+              else {
+                const w = document.createElement("span");
+                w.className = "w";
+                w.style.setProperty("--i", i++);
+                w.textContent = t;
+                frag.appendChild(w);
+              }
+            });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1) recorrer(n);
+        });
+      };
+      recorrer(el);
+      el.classList.add("palabras");
+    };
+    $$(".rv h2.h-lg, .rv h2.h-xl").forEach(partirPalabras);
+
+    // Cifras: cuentan desde cero al aparecer
+    const cifras = $(".cifras");
+    if (cifras && "IntersectionObserver" in window) {
+      const nums = $$("[data-cuenta]", cifras);
+      nums.forEach((n) => (n.textContent = "0"));
+      new IntersectionObserver((es, obs) => {
+        if (!es[0].isIntersecting) return;
+        obs.disconnect();
+        const t0 = performance.now();
+        const paso = (t) => {
+          const k = Math.min(1, (t - t0) / 1500);
+          const f = 1 - Math.pow(1 - k, 3);
+          nums.forEach((n) => (n.textContent = Math.round(Number(n.dataset.cuenta) * f)));
+          if (k < 1) requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+      }, { threshold: 0.4 }).observe(cifras);
+    }
+
+    if (finos) {
+      // Foco de luz que sigue al puntero en el inicio
+      const inicio = $(".hero");
+      inicio?.addEventListener("pointermove", (e) => {
+        const r = inicio.getBoundingClientRect();
+        inicio.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+        inicio.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+      });
+
+      // Inclinación 3D suave en tarjetas
+      $$(".rubro, .svc").forEach((t) => {
+        t.addEventListener("pointermove", (e) => {
+          const r = t.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          t.style.transition = "transform .12s ease-out, box-shadow .5s";
+          t.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+        });
+        t.addEventListener("pointerleave", () => { t.style.transform = ""; t.style.transition = ""; });
+      });
+
+      // Botones grandes que se acercan al puntero
+      $$(".btn--lg").forEach((b) => {
+        b.addEventListener("pointermove", (e) => {
+          const r = b.getBoundingClientRect();
+          b.style.translate = `${(((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(1)}px ${(((e.clientY - r.top) / r.height - 0.5) * 8).toFixed(1)}px`;
+        });
+        b.addEventListener("pointerleave", () => { b.style.translate = ""; });
+      });
+    }
+  }
+
   /* ---------- Proceso: línea de avance ---------- */
   const steps = $("#steps");
   if (steps) {
@@ -286,15 +378,19 @@
     const val = (n) => dxForm.elements[n];
     const marcado = (n) => $(`input[name="${n}"]:checked`, dxForm)?.value || "";
 
+    const etiquetaBoton = () => {
+      const omitir = (paso === 5 && !val("ticket").value.trim()) || (paso === 6 && !imagen);
+      next.innerHTML = paso === pasos.length
+        ? 'Ver mi diagnóstico <svg><use href="#i-spark"/></svg>'
+        : omitir ? 'Omitir este paso <svg><use href="#i-arrow"/></svg>' : 'Continuar <svg><use href="#i-arrow"/></svg>';
+    };
     const mostrar = (n, foco = true) => {
       paso = n;
       pasos.forEach((p) => p.classList.toggle("is-on", Number(p.dataset.step) === n));
       bar.style.width = (n / pasos.length) * 100 + "%";
       back.hidden = n === 1;
       err.textContent = "";
-      next.innerHTML = n === pasos.length
-        ? 'Ver mi diagnóstico <svg><use href="#i-spark"/></svg>'
-        : n === 5 && !imagen ? 'Omitir este paso <svg><use href="#i-arrow"/></svg>' : 'Continuar <svg><use href="#i-arrow"/></svg>';
+      etiquetaBoton();
       if (foco) pasos[n - 1].querySelector("input:not([type=file]), select")?.focus({ preventScroll: true });
     };
 
@@ -303,7 +399,11 @@
       if (paso === 2 && !marcado("web")) return "Indícanos si tienes página web.";
       if (paso === 3 && !$$('input[name="canales"]:checked', dxForm).length) return "Marca al menos un canal.";
       if (paso === 4 && !marcado("objetivo")) return "Elige tu objetivo principal.";
-      if (paso === 6) {
+      if (paso === 5) {
+        const t = val("ticket").value.trim();
+        if (t && (!(Number(t) >= 10 && Number(t) <= 200000))) return "Escribe un monto entre 10 y 200,000 soles.";
+      }
+      if (paso === 7) {
         if (!val("nombre").value.trim()) return "Escribe tu nombre.";
         if (!mailOk(val("email").value.trim())) return "Revisa tu correo.";
         if (!telOk(val("whatsapp").value)) return "Revisa tu número de WhatsApp.";
@@ -316,10 +416,11 @@
     dxForm.addEventListener("change", (e) => {
       if (!iniciado) { iniciado = true; track("diagnostico_inicio"); }
       if (e.target.name === "web") $("#dxUrlWrap").hidden = e.target.value !== "si";
-      if (e.target.type === "radio" && !(e.target.name === "web" && e.target.value === "si")) {
+      if (e.target.type === "radio" && e.target.name !== "meta" && !(e.target.name === "web" && e.target.value === "si")) {
         setTimeout(() => { if (!validar()) mostrar(paso + 1, false); }, 260);
       }
     });
+    val("ticket").addEventListener("input", etiquetaBoton);
     back.addEventListener("click", () => mostrar(paso - 1));
     next.addEventListener("click", () => {
       const m = validar();
@@ -333,7 +434,7 @@
     file.addEventListener("change", async () => {
       const f = file.files[0];
       imagen = null; prev.hidden = true; drop.classList.remove("is-on");
-      if (!f) return mostrar(5, false);
+      if (!f) return mostrar(6, false);
       if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 15 * 1024 * 1024) {
         err.textContent = "Usa una imagen JPG, PNG o WEBP de hasta 15 MB.";
         file.value = "";
@@ -348,7 +449,7 @@
         imagen = c.toDataURL("image/jpeg", 0.82);
         prev.src = imagen; prev.hidden = false; drop.classList.add("is-on");
         $("#dxDropTxt").textContent = "Captura lista. Toca para cambiarla";
-        mostrar(5, false);
+        mostrar(6, false);
       } catch {
         err.textContent = "No pudimos leer esa imagen. Prueba con otra.";
         file.value = "";
@@ -365,6 +466,7 @@
         rubro: marcado("rubro"), web: marcado("web"), url: val("url").value.trim(),
         canales: $$('input[name="canales"]:checked', dxForm).map((c) => c.value),
         objetivo: marcado("objetivo"), imagen,
+        ticket: val("ticket").value.trim() || undefined, meta: val("ticket").value.trim() ? marcado("meta") : undefined,
         nombre: val("nombre").value.trim(), email: val("email").value.trim(), whatsapp: val("whatsapp").value.trim(),
         consentimiento: val("consentimiento").checked, sitio: val("sitio").value,
       };
@@ -378,6 +480,66 @@
       } finally {
         clearInterval(reloj); load.hidden = true;
       }
+    }
+
+
+    /* ----- Estudio de retorno: escenario con las cifras del usuario ----- */
+    const soles = (n) => "S/ " + Math.round(n).toLocaleString("es-PE");
+    const plural = (n, a, b) => (n === 1 ? a : b);
+    const textoMeses = (a, b) => {
+      const f = (n) => (n > 60 ? "más de 5 años" : `${n} ${plural(n, "mes", "meses")}`);
+      if (a === b) return f(a);
+      if (b > 60) return a > 60 ? "más de 5 años" : `${a} ${plural(a, "mes", "meses")} a más de 5 años`;
+      return `${a} a ${b} meses`;
+    };
+
+    function bloqueEstudio(e) {
+      const lectura = e.lectura ? esc(e.lectura) : `Con ${e.meta} clientes más al mes y un valor de ${soles(e.ticket)} por cliente, este sería el escenario de recuperación de la inversión.`;
+      return `
+          <h4>Tu estudio de retorno</h4>
+          <div class="estudio" id="estudio">
+            <p class="estudio__lectura">${lectura}</p>
+            <label class="estudio__rango" for="eRango">Clientes más al mes: <b id="eMeta">${e.meta}</b>
+              <input id="eRango" type="range" min="1" max="30" value="${Math.min(30, e.meta)}">
+            </label>
+            <div class="estudio__nums">
+              <div><span>Ganancia extra al mes</span><b id="eIngreso"></b></div>
+              <div><span>Recuperas la inversión en</span><b id="eMeses"></b></div>
+            </div>
+            <svg class="estudio__graf" id="eGraf" viewBox="0 0 320 156" role="img" aria-label="Gráfico de la ganancia acumulada frente a la inversión"></svg>
+            <p class="estudio__leyenda"><span><i class="lg--linea"></i>Ganancia acumulada</span><span><i class="lg--banda"></i><span id="eBanda"></span></span></p>
+            <p class="estudio__nota">Escenario calculado con tus propias cifras. No es una promesa de resultados: depende de tu oferta, de tu tráfico y de cómo atiendas a tus clientes.</p>
+          </div>`;
+    }
+
+    function activarEstudio(e) {
+      const rango = $("#eRango", res);
+      if (!rango) return;
+      const dibujar = () => {
+        const m = Number(rango.value);
+        const ingreso = e.ticket * m;
+        const mesesMin = Math.ceil(e.inversionMin / ingreso);
+        const mesesMax = Math.ceil(e.inversionMax / ingreso);
+        $("#eMeta", res).textContent = m;
+        $("#eIngreso", res).textContent = soles(ingreso);
+        $("#eMeses", res).textContent = textoMeses(mesesMin, mesesMax);
+        // Gráfico: ganancia acumulada mes a mes frente al rango de inversión
+        const tope = Math.max(ingreso * 12, e.inversionMax * 1.15);
+        const X = (mes) => 34 + (mes * 276) / 12;
+        const Y = (v) => 128 - (v / tope) * 108;
+        const puntos = Array.from({ length: 13 }, (_, k) => `${X(k).toFixed(1)},${Y(ingreso * k).toFixed(1)}`).join(" ");
+        const ejes = [0, 3, 6, 9, 12].map((k) => `<text x="${X(k)}" y="148" class="eg__txt" text-anchor="middle">${k === 0 ? "hoy" : "mes " + k}</text>`).join("");
+        $("#eBanda", res).textContent = `Inversión referencial: ${soles(e.inversionMin)} a ${soles(e.inversionMax)}`;
+        $("#eGraf", res).innerHTML = `
+          <rect x="34" y="${Y(e.inversionMax).toFixed(1)}" width="276" height="${(Y(e.inversionMin) - Y(e.inversionMax)).toFixed(1)}" class="eg__banda"/>
+          <line x1="34" y1="128" x2="310" y2="128" class="eg__eje"/>
+          <polyline points="${puntos}" class="eg__linea" pathLength="1"/>
+          <text x="${X(12) - 2}" y="${(Y(ingreso * 12) - 7).toFixed(1)}" class="eg__txt eg__txt--final" text-anchor="end">${soles(ingreso * 12)} en 12 meses</text>
+          ${ejes}`;
+      };
+      rango.addEventListener("input", dibujar);
+      dibujar();
+      track("estudio_retorno_visto", { meta: e.meta });
     }
 
     function pintar(r, d) {
@@ -402,10 +564,12 @@
             <dl><div><dt>Inversión referencial</dt><dd>${esc(r.inversion)}</dd></div><div><dt>Plazo de entrega</dt><dd>${esc(r.plazo)}</dd></div></dl>
             <a class="btn btn--wa btn--block" href="#contacto" data-wa="${esc(msg)}" data-ev="cta_diagnostico_whatsapp"><svg><use href="#i-wa"/></svg>Quiero mi auditoría completa</a>
           </div>
+          ${r.estudio ? bloqueEstudio(r.estudio) : ""}
           <p class="fine">Estimación orientativa generada ${r.fuente === "ia" ? "con inteligencia artificial" : "de forma automática"} a partir de tus respuestas${r.conCaptura ? " y de tu captura" : ""}. No hemos medido tu sitio. La auditoría completa y la cotización final las realiza una persona de nuestro equipo.</p>
         </div>`;
       res.hidden = false;
       conectarWa(res);
+      if (r.estudio) activarEstudio(r.estudio);
       card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       requestAnimationFrame(() => {
         $(".gauge__val", res).style.strokeDashoffset = String(251.3 * (1 - r.puntaje / 100));

@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Montserrat:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=8">
+<link rel="stylesheet" href="assets/css/styles.css?v=10">
 <script src="assets/js/boot.js"></script>
 
 <script type="application/ld+json">
@@ -70,6 +70,7 @@
 </script>
 </head>
 <body>
+<div class="progreso" id="progreso" aria-hidden="true"><i></i></div>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <svg class="sprite" aria-hidden="true">
@@ -113,7 +114,7 @@
 <!-- ============ HERO ============ -->
 <section class="hero" id="inicio">
   <div class="hero__bg" aria-hidden="true">
-    <div class="orb orb--1"></div><div class="orb orb--2"></div><div class="orb orb--3"></div>
+    <div class="spot"></div><div class="orb orb--1"></div><div class="orb orb--2"></div><div class="orb orb--3"></div>
     <div class="grid-bg"></div>
   </div>
 
@@ -197,6 +198,16 @@
   </div>
 </section>
 
+<!-- ============ CIFRAS ============ -->
+<section class="cifras" aria-label="Optika Digital en pocas palabras">
+  <div class="wrap cifras__in">
+    <div class="cifra rv"><b><span data-cuenta="2">2</span> a <span data-cuenta="15">15</span></b><span>días de entrega, según el servicio</span></div>
+    <div class="cifra rv"><b><span data-cuenta="24">24</span>/7</b><span>asistente con IA que atiende a tus visitantes</span></div>
+    <div class="cifra rv"><b><span data-cuenta="100">100</span>%</b><span>pensado primero para el celular</span></div>
+    <div class="cifra rv"><b><span data-cuenta="6">6</span></b><span>servicios para conseguir clientes online</span></div>
+  </div>
+</section>
+
 <!-- ============ PROBLEMA ============ -->
 <section class="sec" id="problema">
   <div class="wrap">
@@ -236,6 +247,36 @@
         <p>Un diseño anticuado, sin botón de WhatsApp ni mensaje claro, transmite menos confianza que el trabajo real que haces.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ============ RUBROS ============ -->
+<section class="sec" id="rubros">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="eyebrow">Para quién trabajamos</p>
+      <h2 class="h-lg">Webs hechas para <em class="serif lime">tu rubro</em></h2>
+      <p class="lead">Entendemos cómo compra tu cliente y lo reflejamos en cada sección de tu web.</p>
+    </header>
+    <div class="rubros">
+      <a class="rubro rv" href="#contacto" data-wa="Hola Optika Digital, tengo una consultora técnica y quiero una web." data-ev="cta_rubro_consultora">
+        <img src="assets/img/rubros/consultora.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Ingeniera con casco revisando una línea de producción de alimentos con una tablet">
+        <span class="rubro__txt"><b>Consultoras técnicas</b><span>Calidad, inocuidad, QHSE y certificaciones. Confianza y contactos de empresas.</span><em>Quiero algo así <svg><use href="#i-arrow"/></svg></em></span>
+      </a>
+      <a class="rubro rv" href="#contacto" data-wa="Hola Optika Digital, tengo una tienda o marca y quiero una web." data-ev="cta_rubro_tienda">
+        <img src="assets/img/rubros/tienda.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Empresaria sonriendo mientras revisa la web de su negocio en el celular">
+        <span class="rubro__txt"><b>Tiendas y marcas</b><span>Productos claros, pedido por WhatsApp y una web que vende mientras tú atiendes.</span><em>Quiero algo así <svg><use href="#i-arrow"/></svg></em></span>
+      </a>
+      <a class="rubro rv" href="#contacto" data-wa="Hola Optika Digital, ofrezco servicios profesionales y quiero una web." data-ev="cta_rubro_estudio">
+        <img src="assets/img/rubros/estudio.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Contador trabajando con una laptop en un estudio profesional moderno">
+        <span class="rubro__txt"><b>Servicios profesionales</b><span>Contadores, abogados y arquitectos: muestra tu experiencia y recibe consultas.</span><em>Quiero algo así <svg><use href="#i-arrow"/></svg></em></span>
+      </a>
+      <a class="rubro rv" href="#contacto" data-wa="Hola Optika Digital, tengo un laboratorio o negocio de salud y quiero una web." data-ev="cta_rubro_laboratorio">
+        <img src="assets/img/rubros/laboratorio.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Analista de laboratorio revisando una muestra con guantes y bata">
+        <span class="rubro__txt"><b>Laboratorios y salud</b><span>Servicios, resultados y reservas explicados sin tecnicismos.</span><em>Quiero algo así <svg><use href="#i-arrow"/></svg></em></span>
+      </a>
+    </div>
+    <p class="rubros__nota">Imágenes generadas con inteligencia artificial.</p>
   </div>
 </section>
 
@@ -426,11 +467,12 @@
     <header class="sec__head sec__head--left rv">
       <p class="eyebrow"><svg><use href="#i-spark"/></svg>Diagnóstico digital express con IA</p>
       <h2 class="h-lg">Descubre en 2 minutos <em class="serif lime">cómo se ve tu negocio</em> en internet</h2>
-      <p class="lead">Responde cuatro preguntas y, si quieres, sube una captura de tu web o de tu Instagram. Nuestra IA te devuelve un puntaje, las mejoras prioritarias y el plan que te conviene.</p>
+      <p class="lead">Responde unas preguntas y, si quieres, sube una captura de tu web o de tu Instagram. Nuestra IA te devuelve un puntaje, las mejoras prioritarias, el plan que te conviene y un estudio de retorno con tus propias cifras.</p>
       <ul class="dx__list">
         <li><svg><use href="#i-check"/></svg>Puntaje de presencia digital</li>
         <li><svg><use href="#i-check"/></svg>De 3 a 5 mejoras prioritarias</li>
         <li><svg><use href="#i-check"/></svg>Plan recomendado y rango de inversión</li>
+        <li><svg><use href="#i-check"/></svg>Estudio de retorno con tus cifras</li>
       </ul>
       <p class="fine">Es una estimación orientativa generada con inteligencia artificial a partir de tus respuestas. La auditoría completa la realiza una persona de nuestro equipo.</p>
     </header>
@@ -442,7 +484,7 @@
         <input type="text" name="sitio" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <fieldset class="dx__step is-on" data-step="1">
-          <legend><span>1 de 6</span>¿A qué rubro pertenece tu negocio?</legend>
+          <legend><span>1 de 7</span>¿A qué rubro pertenece tu negocio?</legend>
           <div class="opts">
             <label><input type="radio" name="rubro" value="Consultora técnica B2B"><span>Consultora técnica B2B</span></label>
             <label><input type="radio" name="rubro" value="Servicios profesionales"><span>Servicios profesionales</span></label>
@@ -453,7 +495,7 @@
         </fieldset>
 
         <fieldset class="dx__step" data-step="2">
-          <legend><span>2 de 6</span>¿Tu negocio tiene página web?</legend>
+          <legend><span>2 de 7</span>¿Tu negocio tiene página web?</legend>
           <div class="opts">
             <label><input type="radio" name="web" value="no"><span>No tengo</span></label>
             <label><input type="radio" name="web" value="si"><span>Sí tengo</span></label>
@@ -466,7 +508,7 @@
         </fieldset>
 
         <fieldset class="dx__step" data-step="3">
-          <legend><span>3 de 6</span>¿Por dónde consigues clientes hoy? <small>Marca todas las que apliquen</small></legend>
+          <legend><span>3 de 7</span>¿Por dónde consigues clientes hoy? <small>Marca todas las que apliquen</small></legend>
           <div class="opts">
             <label><input type="checkbox" name="canales" value="Recomendaciones"><span>Recomendaciones</span></label>
             <label><input type="checkbox" name="canales" value="WhatsApp"><span>WhatsApp</span></label>
@@ -479,7 +521,7 @@
         </fieldset>
 
         <fieldset class="dx__step" data-step="4">
-          <legend><span>4 de 6</span>¿Cuál es tu objetivo principal?</legend>
+          <legend><span>4 de 7</span>¿Cuál es tu objetivo principal?</legend>
           <div class="opts opts--col">
             <label><input type="radio" name="objetivo" value="Conseguir más clientes"><span>Conseguir más clientes</span></label>
             <label><input type="radio" name="objetivo" value="Verme más profesional"><span>Verme más profesional</span></label>
@@ -490,7 +532,22 @@
         </fieldset>
 
         <fieldset class="dx__step" data-step="5">
-          <legend><span>5 de 6</span>Sube una captura de tu web o de tu Instagram <small>Opcional</small></legend>
+          <legend><span>5 de 7</span>¿Cuánto vale para ti un cliente nuevo? <small>Opcional. Con esto armamos tu estudio de retorno</small></legend>
+          <div class="field">
+            <label for="dxTicket">Lo que te deja en promedio cada cliente, en soles</label>
+            <input id="dxTicket" name="ticket" type="number" inputmode="numeric" min="10" max="200000" step="1" placeholder="Ej. 300">
+          </div>
+          <p class="dx__sub">¿Cuántos clientes más al mes te gustaría lograr?</p>
+          <div class="opts">
+            <label><input type="radio" name="meta" value="2"><span>+2</span></label>
+            <label><input type="radio" name="meta" value="5" checked><span>+5</span></label>
+            <label><input type="radio" name="meta" value="10"><span>+10</span></label>
+            <label><input type="radio" name="meta" value="20"><span>+20</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="dx__step" data-step="6">
+          <legend><span>6 de 7</span>Sube una captura de tu web o de tu Instagram <small>Opcional</small></legend>
           <label class="drop" id="dxDrop" for="dxFile">
             <input id="dxFile" type="file" accept="image/png,image/jpeg,image/webp">
             <svg><use href="#i-upload"/></svg>
@@ -500,8 +557,8 @@
           <img id="dxPrev" class="drop__prev" alt="Vista previa de tu captura" hidden>
         </fieldset>
 
-        <fieldset class="dx__step" data-step="6">
-          <legend><span>6 de 6</span>¿A dónde te enviamos el resultado?</legend>
+        <fieldset class="dx__step" data-step="7">
+          <legend><span>7 de 7</span>¿A dónde te enviamos el resultado?</legend>
           <div class="field"><label for="dxNombre">Nombre</label><input id="dxNombre" name="nombre" type="text" autocomplete="name" maxlength="80" required></div>
           <div class="field"><label for="dxEmail">Correo</label><input id="dxEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required></div>
           <div class="field"><label for="dxWa">WhatsApp</label><input id="dxWa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="9XX XXX XXX" maxlength="20" required></div>
@@ -674,7 +731,7 @@
   <a class="chat__wa" href="#contacto" data-wa="Hola Optika Digital, estuve conversando con su asistente y quiero una cotización." data-ev="cta_chat_whatsapp"><svg><use href="#i-wa"/></svg>Hablar con una persona por WhatsApp</a>
 </section>
 
-<script src="assets/js/config.js?v=8"></script>
-<script src="assets/js/main.js?v=8" defer></script>
+<script src="assets/js/config.js?v=10"></script>
+<script src="assets/js/main.js?v=10" defer></script>
 </body>
 </html>
