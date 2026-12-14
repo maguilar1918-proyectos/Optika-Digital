@@ -169,6 +169,52 @@
     rvs.forEach((el) => io.observe(el));
   } else rvs.forEach((el) => el.classList.add("in"));
 
+  /* ---------- Hero: las maquetas rotan entre ejemplos de distintos rubros ---------- */
+  const EJEMPLOS_HERO = [
+    { nombre: "Andina", marca: "QHSE", url: "andinaqhse.pe", mc: "#f59e0b", mbg: "#0b101c", claro: false,
+      mini: "Consultora en sistemas de gestión", movil: "Consultora certificadora", titulo: "Certifica tu planta sin detener tu operación",
+      sub: "ISO 9001, 14001 y 45001 con acompañamiento de principio a fin.", cta: "Diagnóstico gratis", cta2: "Ver servicios", navcta: "Cotizar" },
+    { nombre: "Raíz", marca: "Natural", url: "raiznatural.pe", mc: "#d9480f", mbg: "#f5f1e8", claro: true,
+      mini: "Superfoods peruanos", movil: "Tienda en línea", titulo: "Lo mejor de los Andes, directo a tu mesa",
+      sub: "Elige tus productos y haz tu pedido por WhatsApp.", cta: "Armar mi pedido", cta2: "Ver productos", navcta: "Pedir" },
+    { nombre: "Vega", marca: "Contadores", url: "vegacontadores.pe", mc: "#60a5fa", mbg: "#0a1424", claro: false,
+      mini: "Estudio contable para pymes", movil: "Estudio contable", titulo: "Ordena tus impuestos y enfócate en tu negocio",
+      sub: "Declaraciones, planillas y asesoría tributaria sin sorpresas.", cta: "Agenda tu asesoría", cta2: "Ver servicios", navcta: "Contacto" },
+  ];
+  const escenario = $("#stage");
+  const pantallas = escenario ? $$(".screen", escenario) : [];
+  if (pantallas.length === 2 && !reduce) {
+    const dibujar = (c) => {
+      const claro = c.claro ? " ms--light" : "";
+      const estilo = `style="--mc:${c.mc};--mbg:${c.mbg}"`;
+      const anillo = '<div class="ms__ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="16"/></svg><b>IA</b></div>';
+      const escritorio = `<div class="ms${claro}" ${estilo}>
+        <div class="ms__bar"><i></i><i></i><i></i><span>${c.url}</span></div>
+        <div class="ms__nav"><b>${c.nombre}<em>${c.marca}</em></b><u>Servicios</u><u>Casos</u><u>Nosotros</u><span>${c.navcta}</span></div>
+        <div class="ms__hero"><div><small>● ${c.mini}</small><strong>${c.titulo}</strong><p>${c.sub}</p><div class="ms__cta"><span>${c.cta}</span><span>${c.cta2}</span></div></div>
+        <div class="ms__panel">${anillo}<i></i><i></i><i></i></div></div>
+        <div class="ms__cards"><i></i><i></i><i></i></div></div>`;
+      const movil = `<div class="ms ms--m${claro}" ${estilo}>
+        <div class="ms__nav"><b>${c.nombre}<em>${c.marca}</em></b><span>☰</span></div>
+        <div class="ms__hero"><div><small>● ${c.movil}</small><strong>${c.titulo}</strong><div class="ms__cta"><span>${c.cta}</span></div></div></div>
+        <div class="ms__cards"><i></i><i></i></div>
+        <div class="ms__wa"><svg><use href="#i-wa"/></svg></div></div>`;
+      return [escritorio, movil];
+    };
+    let actual = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      actual = (actual + 1) % EJEMPLOS_HERO.length;
+      pantallas.forEach((p) => p.classList.add("is-swap"));
+      setTimeout(() => {
+        const [d, m] = dibujar(EJEMPLOS_HERO[actual]);
+        pantallas[0].innerHTML = d;
+        pantallas[1].innerHTML = m;
+        requestAnimationFrame(() => pantallas.forEach((p) => p.classList.remove("is-swap")));
+      }, 460);
+    }, 5500);
+  }
+
   /* ---------- Hero: profundidad con el puntero ---------- */
   const stage = $("#stage");
   if (stage && !reduce && matchMedia("(pointer: fine)").matches) {

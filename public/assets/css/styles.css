@@ -165,6 +165,8 @@ fieldset { border: 0; min-width: 0; }
 .js .hero__lead { animation-delay: .35s; } .js .hero__ctas { animation-delay: .45s; } .js .hero__trust { animation-delay: .55s; } .js .hero__stage { animation-delay: .3s; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
+.screen > .ms { transition: opacity .45s ease; }
+.screen.is-swap > .ms { opacity: 0; }
 .ms.ms--light { --mbg: #f5f1e8; --mfg: #17130c; }
 .ms.ms--light .ms__panel, .ms--light .ms__cards i { background: rgba(0, 0, 0, .05); border-color: rgba(0, 0, 0, .08); }
 .ms.ms--light .ms__panel > i, .ms--light .ms__ring circle:first-child { background: rgba(0, 0, 0, .1); stroke: rgba(0, 0, 0, .1); }
