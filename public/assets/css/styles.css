@@ -755,6 +755,44 @@ body.chat-open .fab { opacity: 0; pointer-events: none; }
 .clientes__lista li { font-size: clamp(1.05rem, 3.6vw, 1.4rem); font-weight: 600; letter-spacing: -.03em; color: #334155; transition: color .3s; }
 .clientes__lista li:hover { color: #b45309; }
 
+
+/* ---------- Trabajos ---------- */
+.casos { display: grid; gap: 22px; margin-top: 8px; }
+.caso { display: grid; gap: 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 24px 50px -30px rgba(15, 23, 42, .3); color: #0f172a; }
+.caso__vis { position: relative; padding-bottom: 8%; }
+.caso__pc { border-radius: 12px; overflow: hidden; background: #0b1220; box-shadow: 0 18px 40px -22px rgba(15, 23, 42, .55); }
+.caso__bar { display: flex; gap: 6px; padding: 9px 12px; background: #e8edf5; }
+.caso__bar i { width: 9px; height: 9px; border-radius: 50%; background: #c3cddc; }
+.caso__pc img { display: block; width: 100%; height: auto; }
+.caso__mov { position: absolute; right: 4%; bottom: 0; width: 24%; border-radius: 16px; overflow: hidden; border: 4px solid #0b1220; box-shadow: 0 22px 40px -16px rgba(15, 23, 42, .6); transition: transform .6s var(--ease); }
+.caso__mov img { display: block; width: 100%; height: auto; }
+.caso:hover .caso__mov { transform: translateY(-8px) rotate(2deg); }
+.caso__txt { display: grid; gap: 10px; align-content: start; }
+.caso__rubro { overflow-wrap: anywhere; font: 500 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #b45309; }
+.caso__txt h3 { font-size: clamp(1.3rem, 4.4vw, 1.9rem); letter-spacing: -.03em; line-height: 1.1; }
+.caso__txt > p:not(.caso__rubro) { color: #475569; font-size: .98rem; }
+.caso__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.caso__tags li { font-size: .78rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #eef2f8; color: #334155; }
+.caso__det { display: none; width: 100%; height: 140px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); margin-top: 6px; }
+@media (min-width: 900px) {
+  .caso { grid-template-columns: 1.35fr 1fr; align-items: center; gap: 34px; padding: 26px; }
+  .caso:nth-child(even) { grid-template-columns: 1fr 1.35fr; }
+  .caso:nth-child(even) .caso__vis { order: 2; }
+  .caso__det { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .caso:hover .caso__mov { transform: none; } }
+
+/* ---------- Testimonios ---------- */
+.testis { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--pad) 14px; margin-inline: calc(var(--pad) * -1); scrollbar-width: none; }
+.testis::-webkit-scrollbar { display: none; }
+.testi { flex: 0 0 84%; max-width: 360px; scroll-snap-align: center; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px 22px; display: grid; gap: 16px; align-content: space-between; color: #0f172a; box-shadow: 0 18px 40px -30px rgba(15, 23, 42, .3); }
+.testi__q { width: 28px; height: 28px; color: #f59e0b; }
+figure.testi { margin: 0; }
+.testi blockquote { margin: 0; font-family: inherit; font-style: normal; font-weight: 500; font-size: 1.04rem; line-height: 1.5; letter-spacing: -.01em; }
+.testi figcaption { display: grid; font-size: .86rem; color: #64748b; }
+.testi figcaption b { color: #0f172a; font-size: .95rem; }
+@media (min-width: 900px) { .testis { display: grid; grid-template-columns: repeat(6, 1fr); overflow: visible; margin-inline: 0; padding: 0; } .testi { grid-column: span 2; max-width: none; } .testi:nth-child(4) { grid-column: 2 / span 2; } .testi:nth-child(5) { grid-column: 4 / span 2; } }
+
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

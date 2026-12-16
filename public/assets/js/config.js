@@ -10,8 +10,8 @@ window.ED_CONFIG = {
   chatUrl: "https://optikadigital.app.n8n.cloud/webhook/9a6bd82f-d6d8-464b-a877-051e1f5b907b/chat",
   // Enlaces de redes sociales. Solo se muestran las que tengan enlace (ej. "https://www.facebook.com/optikadigital").
   redes: {
-    facebook: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/optikaldigital",
+    instagram: "https://www.instagram.com/optikaldigital",
     tiktok: "",
     linkedin: "",
     youtube: ""
