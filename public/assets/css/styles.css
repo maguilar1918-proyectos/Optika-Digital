@@ -4,10 +4,10 @@
 @property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 
 :root {
-  --bg: #0f172a;
-  --bg-2: #111b32;
-  --surface: #172238;
-  --surface-2: #1e2c48;
+  --bg: #14213d;
+  --bg-2: #172746;
+  --surface: #1c2d50;
+  --surface-2: #243962;
   --line: rgba(255, 255, 255, .08);
   --line-2: rgba(255, 255, 255, .14);
   --text: #f5f7fb;
@@ -746,6 +746,14 @@ body.chat-open .fab { opacity: 0; pointer-events: none; }
 .estudio__leyenda i { display: inline-block; vertical-align: middle; margin-right: 6px; }
 .lg--linea { width: 18px; height: 3px; border-radius: 3px; background: #f59e0b; }
 .lg--banda { width: 18px; height: 10px; border-radius: 3px; background: rgba(59, 130, 246, .35); border: 1px dashed rgba(96, 165, 250, .8); }
+
+/* ---------- Franja de clientes ---------- */
+.clientes { padding: 30px 0 6px; background: #f4f7fb; color: #0f172a; border-top: 1px solid rgba(15, 23, 42, .08); }
+.clientes__in { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.clientes__tit { font: 500 .74rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #64748b; }
+.clientes__lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; }
+.clientes__lista li { font-size: clamp(1.05rem, 3.6vw, 1.4rem); font-weight: 600; letter-spacing: -.03em; color: #334155; transition: color .3s; }
+.clientes__lista li:hover { color: #b45309; }
 
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {

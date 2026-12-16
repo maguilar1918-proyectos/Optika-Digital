@@ -105,57 +105,6 @@
     addEventListener("keydown", (e) => e.key === "Escape" && cerrar());
   }
 
-  /* ---------- Portafolio: casos de ejemplo con antes y después ---------- */
-  const CASOS = [
-    { nombre: "Inocua", marca: "Perú", viejo: "INOCUA PERU S.A.C.", rubro: "Consultora de inocuidad alimentaria", plan: "Landing Estándar", mc: "#5eead4", mbg: "#051110",
-      mini: "● HACCP · BRCGS · BPM", titulo: "Implementa HACCP con un equipo que conoce tu planta", sub: "Diagnóstico, implementación y auditoría interna.", cta: "Agendar diagnóstico",
-      desc: "De una página sin mensaje claro a una landing con servicios, casos y botón de WhatsApp." },
-    { nombre: "Andina", marca: "QHSE", viejo: "ANDINA QHSE CONSULTORES", rubro: "Consultora QHSE", plan: "Web Premium con IA", mc: "#f59e0b", mbg: "#0b101c",
-      mini: "● ISO 9001 · 14001 · 45001", titulo: "Certifica tu planta sin detener tu operación", sub: "Calculadora con IA de plazos y alcance.", cta: "Calcular mi proyecto",
-      desc: "Web con calculadora de alcance y asistente que deja los contactos listos para el equipo comercial." },
-    { nombre: "Lab", marca: "Ambiental", viejo: "LABORATORIO AMBIENTAL DEL SUR", rubro: "Laboratorio de monitoreo ambiental", plan: "Web Corporativa", mc: "#8ab4ff", mbg: "#070a12",
-      mini: "● Monitoreo de agua, aire y suelo", titulo: "Resultados confiables para tus informes ambientales", sub: "Una página por cada línea de servicio.", cta: "Solicitar cotización",
-      desc: "Sitio de varias páginas con cada servicio explicado y una estructura SEO más amplia." },
-    { nombre: "Raíz", marca: "Natural", viejo: "PRODUCTOS NATURALES RAIZ", rubro: "Marca de productos naturales", plan: "Web Premium con IA", mc: "#d9480f", mbg: "#f5f1e8", claro: true,
-      mini: "● Superfoods peruanos", titulo: "Lo mejor de los Andes, directo a tu mesa", sub: "Recomendador con IA y pedido por WhatsApp.", cta: "Armar mi pedido",
-      desc: "De vender solo por Instagram a una web propia con recomendador y pedidos ordenados por WhatsApp." },
-  ];
-  const cont = $("#cases");
-  if (cont) {
-    cont.innerHTML = CASOS.map((c, i) => `
-      <article class="case rv">
-        <div class="ba" style="--pos:62%">
-          <div class="ms${c.claro ? " ms--light" : ""}" style="--mc:${c.mc};--mbg:${c.mbg}" aria-hidden="true">
-            <div class="ms__nav"><b>${c.nombre}<em>${c.marca}</em></b><u>Servicios</u><u>Casos</u><u>Nosotros</u><span>Contacto</span></div>
-            <div class="ms__hero">
-              <div><small>${c.mini}</small><strong>${c.titulo}</strong><p>${c.sub}</p><div class="ms__cta"><span>${c.cta}</span><span>WhatsApp</span></div></div>
-              <div class="ms__panel"><div class="ms__ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="16"/></svg><b>IA</b></div><i></i><i></i><i></i></div>
-            </div>
-            <div class="ms__cards"><i></i><i></i><i></i></div>
-          </div>
-          <div class="ba__before" aria-hidden="true">
-            <div class="old">
-              <div class="old__top">${c.viejo}</div>
-              <div class="old__menu">Inicio | Quienes Somos | Servicios | Contactenos</div>
-              <div class="old__body"><div class="old__img"></div><div class="old__txt"><b>Bienvenidos a nuestra pagina web</b><i></i><i></i><i></i><i></i><em>Sitio en construccion</em></div></div>
-              <div class="old__foot">Copyright 2011 · Todos los derechos reservados · Visitas: 001284</div>
-            </div>
-          </div>
-          <span class="ba__lbl ba__lbl--b">Antes</span><span class="ba__lbl ba__lbl--a">Después</span>
-          <span class="ba__handle"></span>
-          <input class="ba__range" type="range" min="0" max="100" value="62" aria-label="Comparar antes y después: ${c.rubro}">
-        </div>
-        <div class="case__meta">
-          <span class="tag">Proyecto de ejemplo</span><span class="tag tag--lime">${c.plan}</span>
-          <h3>${c.rubro}</h3><p>${c.desc}</p>
-        </div>
-      </article>`).join("");
-    $$(".ba__range", cont).forEach((r) => {
-      const ba = r.closest(".ba");
-      r.addEventListener("input", () => ba.style.setProperty("--pos", r.value + "%"));
-    });
-  }
-
   /* ---------- Aparición al hacer scroll ---------- */
   const rvs = $$(".rv");
   rvs.forEach((el) => {
@@ -174,7 +123,7 @@
     { nombre: "Andina", marca: "QHSE", url: "andinaqhse.pe", mc: "#f59e0b", mbg: "#0b101c", claro: false,
       mini: "Consultora en sistemas de gestión", movil: "Consultora certificadora", titulo: "Certifica tu planta sin detener tu operación",
       sub: "ISO 9001, 14001 y 45001 con acompañamiento de principio a fin.", cta: "Diagnóstico gratis", cta2: "Ver servicios", navcta: "Cotizar" },
-    { nombre: "Raíz", marca: "Natural", url: "raiznatural.pe", mc: "#d9480f", mbg: "#f5f1e8", claro: true,
+    { nombre: "Huerta", marca: "Viva", url: "huertaviva.pe", mc: "#d9480f", mbg: "#f5f1e8", claro: true,
       mini: "Superfoods peruanos", movil: "Tienda en línea", titulo: "Lo mejor de los Andes, directo a tu mesa",
       sub: "Elige tus productos y haz tu pedido por WhatsApp.", cta: "Armar mi pedido", cta2: "Ver productos", navcta: "Pedir" },
     { nombre: "Vega", marca: "Contadores", url: "vegacontadores.pe", mc: "#60a5fa", mbg: "#0a1424", claro: false,
