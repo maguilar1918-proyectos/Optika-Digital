@@ -804,7 +804,6 @@ figure.testi { margin: 0; }
 .svc h3 { font-size: 1.42rem; }
 .sec--light .svc { background: #fff; }
 .sec--light .svc--star { background: linear-gradient(180deg, #fff1d1, #fff 70%); }
-@media (min-width: 1200px) { .svc-grid { grid-template-columns: repeat(4, 1fr); } .svc { padding-inline: 20px; } .svc h3 { font-size: 1.28rem; } }
 .filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 26px; }
 .filtro { font: 600 .9rem var(--sans, inherit); padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(15, 23, 42, .15); background: #fff; color: #334155; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
 .filtro:hover { border-color: #f59e0b; }
