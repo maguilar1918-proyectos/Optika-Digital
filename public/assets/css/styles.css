@@ -521,7 +521,6 @@ fieldset { border: 0; min-width: 0; }
 .testi figcaption b { display: block; font-weight: 550; }
 .testi figcaption small { color: var(--muted); font-size: .84rem; }
 .ava { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(140deg, var(--lime), #3b82f6); color: var(--lime-ink); font-weight: 600; font-size: .9rem; flex: none; }
-@media (min-width: 860px) { .testis { grid-template-columns: repeat(3, 1fr); } .testi:nth-child(2) { translate: 0 28px; } }
 
 /* ---------- FAQ ---------- */
 .faq { display: grid; gap: 36px; }
@@ -789,9 +788,9 @@ body.chat-open .fab { opacity: 0; pointer-events: none; }
 .testi__q { width: 28px; height: 28px; color: #f59e0b; }
 figure.testi { margin: 0; }
 .testi blockquote { margin: 0; font-family: inherit; font-style: normal; font-weight: 500; font-size: 1.04rem; line-height: 1.5; letter-spacing: -.01em; }
-.testi figcaption { display: grid; font-size: .86rem; color: #64748b; }
+.testi figcaption { display: grid; gap: 2px; font-size: .86rem; color: #64748b; border-top: 0; padding-top: 0; }
 .testi figcaption b { color: #0f172a; font-size: .95rem; }
-@media (min-width: 900px) { .testis { display: grid; grid-template-columns: repeat(6, 1fr); overflow: visible; margin-inline: 0; padding: 0; } .testi { grid-column: span 2; max-width: none; } .testi:nth-child(4) { grid-column: 2 / span 2; } .testi:nth-child(5) { grid-column: 4 / span 2; } }
+@media (min-width: 900px) { .testis { display: grid; grid-template-columns: repeat(6, 1fr); overflow: visible; margin-inline: 0; padding: 0; } .testi { grid-column: span 2; max-width: none; } }
 
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
