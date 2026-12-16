@@ -657,3 +657,13 @@
     sugs.addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") preguntar(e.target.textContent); });
   }
 })();
+
+/* Filtros de trabajos */
+(() => {
+  const botones = document.querySelectorAll(".filtro");
+  const casos = document.querySelectorAll(".caso");
+  botones.forEach((b) => b.addEventListener("click", () => {
+    botones.forEach((x) => x.classList.toggle("is-on", x === b));
+    casos.forEach((c) => { c.hidden = b.dataset.f !== "todos" && c.dataset.cat !== b.dataset.f; });
+  }));
+})();

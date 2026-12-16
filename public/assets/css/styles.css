@@ -792,6 +792,26 @@ figure.testi { margin: 0; }
 .testi figcaption b { color: #0f172a; font-size: .95rem; }
 @media (min-width: 900px) { .testis { display: grid; grid-template-columns: repeat(6, 1fr); overflow: visible; margin-inline: 0; padding: 0; } .testi { grid-column: span 2; max-width: none; } }
 
+
+/* ---------- Servicios más llamativos + filtros de trabajos ---------- */
+#servicios { background: radial-gradient(900px 420px at 50% 0, rgba(245, 158, 11, .2), transparent 70%), linear-gradient(180deg, #eaf0f8, #f4f7fb); }
+.svc { border-top: 4px solid #f59e0b; padding-top: 22px; }
+.svc__top { display: flex; align-items: center; justify-content: space-between; }
+.svc__ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(140deg, #f59e0b, #fcd34d); color: #111827; box-shadow: 0 12px 24px -12px rgba(245, 158, 11, .8); transition: transform .5s var(--ease); }
+.svc__ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.svc:hover .svc__ico { transform: rotate(-8deg) scale(1.08); }
+.svc__n { font-size: .9rem; font-weight: 600; color: #b45309; }
+.svc h3 { font-size: 1.42rem; }
+.sec--light .svc { background: #fff; }
+.sec--light .svc--star { background: linear-gradient(180deg, #fff1d1, #fff 70%); }
+@media (min-width: 1200px) { .svc-grid { grid-template-columns: repeat(4, 1fr); } .svc { padding-inline: 20px; } .svc h3 { font-size: 1.28rem; } }
+.filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 26px; }
+.filtro { font: 600 .9rem var(--sans, inherit); padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(15, 23, 42, .15); background: #fff; color: #334155; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.filtro:hover { border-color: #f59e0b; }
+.filtro.is-on { background: #0f172a; color: #fff; border-color: #0f172a; }
+.caso[hidden] { display: none; }
+.caso__badge { display: inline-block; margin-right: 6px; padding: 3px 9px; border-radius: 999px; background: #f59e0b; color: #111827; font-weight: 600; letter-spacing: .06em; }
+
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Montserrat:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=14">
+<link rel="stylesheet" href="assets/css/styles.css?v=15">
 <script src="assets/js/boot.js"></script>
 
 <script type="application/ld+json">
@@ -123,17 +123,17 @@
     <div class="hero__copy">
       <p class="status"><span class="status__dot"></span><b>En línea</b> · Lima, Perú</p>
       <h1 class="h-xl">
-        <span class="line"><span>Webs con IA que</span></span>
-        <span class="line"><span><em class="serif lime">convierten visitas</em></span></span>
+        <span class="line"><span>Webs, tiendas y asistentes IA</span></span>
+        <span class="line"><span>que <em class="serif lime">convierten visitas</em></span></span>
         <span class="line"><span>en clientes.</span></span>
       </h1>
-      <p class="lead hero__lead">Páginas rápidas, claras y pensadas para el celular, con un asistente que atiende a tus visitantes y te deja sus datos de contacto. A medida y listas en días, no en meses.</p>
+      <p class="lead hero__lead">Páginas web, tiendas online y asistentes con IA que atienden a tus visitantes las 24 horas y te dejan sus datos de contacto. Pensados para el celular, a medida y listos en días, no en meses.</p>
       <div class="hero__ctas">
         <a class="btn btn--lime btn--lg" href="#diagnostico" data-ev="cta_hero_auditoria">Quiero mi auditoría gratis <svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost btn--lg" href="#contacto" data-wa="Hola Optika Digital, quiero una web para mi negocio." data-ev="cta_hero_whatsapp"><svg><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
       </div>
       <ul class="hero__trust">
-        <li><svg><use href="#i-check"/></svg>Primer diagnóstico sin costo</li>
+        <li><svg><use href="#i-check"/></svg>Webs, tiendas online e IA</li>
         <li><svg><use href="#i-check"/></svg>Entrega desde 2 días</li>
         <li><svg><use href="#i-check"/></svg>Lima y todo Perú</li>
       </ul>
@@ -281,7 +281,7 @@
       </a>
       <a class="rubro rv" href="#contacto" data-wa="Hola Optika Digital, tengo una tienda o marca y quiero una web." data-ev="cta_rubro_tienda">
         <img src="assets/img/rubros/tienda.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Empresaria sonriendo mientras revisa la web de su negocio en el celular">
-        <span class="rubro__txt"><b>Tiendas y marcas</b><span>Productos claros, pedido por WhatsApp y una web que vende mientras tú atiendes.</span><em>Quiero algo así <svg><use href="#i-arrow"/></svg></em></span>
+        <span class="rubro__txt"><b>Tiendas online y marcas</b><span>E-commerce con catálogo claro, pedido por WhatsApp y una tienda que vende mientras tú atiendes.</span><em>Quiero algo así <svg><use href="#i-arrow"/></svg></em></span>
       </a>
       <a class="rubro rv" href="#contacto" data-wa="Hola Optika Digital, ofrezco servicios profesionales y quiero una web." data-ev="cta_rubro_estudio">
         <img src="assets/img/rubros/estudio.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Contador trabajando con una laptop en un estudio profesional moderno">
@@ -301,11 +301,43 @@
   <div class="wrap">
     <header class="sec__head rv">
       <p class="eyebrow">Trabajos recientes</p>
-      <h2 class="h-lg">Webs que ya <em class="serif lime">trabajan para sus dueños</em></h2>
-      <p class="lead">Cada marca tiene su propia identidad, su estructura y su forma de vender. Así se ven algunas.</p>
+      <h2 class="h-lg">Negocios reales. Webs que <em class="serif lime">atraen clientes</em></h2>
+      <p class="lead">Tiendas online, marcas y empresas con una web hecha a su medida. Así se ven.</p>
     </header>
+
+    <div class="filtros rv" role="group" aria-label="Filtrar trabajos">
+      <button type="button" class="filtro is-on" data-f="todos">Todos</button>
+      <button type="button" class="filtro" data-f="tienda">Tiendas online</button>
+      <button type="button" class="filtro" data-f="empresa">Empresas y servicios</button>
+    </div>
     <div class="casos">
-      <article class="caso rv">
+      <article class="caso rv" data-cat="tienda">
+        <div class="caso__vis">
+          <div class="caso__pc"><div class="caso__bar"><i></i><i></i><i></i></div><img src="assets/img/portafolio/rr-pc-1.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Página principal de Renos y Reyes, escapularios navideños"></div>
+          <div class="caso__mov"><img src="assets/img/portafolio/rr-mov-1.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Versión celular de Renos y Reyes"></div>
+        </div>
+        <div class="caso__txt">
+          <p class="caso__rubro"><b class="caso__badge">E-commerce</b> Tienda · Escapularios navideños</p>
+          <h3>Renos y Reyes</h3>
+          <p>Tienda navideña con modelos de pieza única, reseñas y pedido directo por WhatsApp, pensada para campañas de temporada.</p>
+          <ul class="caso__tags"><li>Catálogo de piezas únicas</li><li>Pago con Yape o Plin</li><li>Pedido por WhatsApp</li></ul>
+          <img class="caso__det" src="assets/img/portafolio/rr-pc-2.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Detalle de secciones de Renos y Reyes">
+        </div>
+      </article>
+      <article class="caso rv" data-cat="tienda">
+        <div class="caso__vis">
+          <div class="caso__pc"><div class="caso__bar"><i></i><i></i><i></i></div><img src="assets/img/portafolio/nanda-pc-1.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Página principal de Nanda, papel aluminio profesional para mechas"></div>
+          <div class="caso__mov"><img src="assets/img/portafolio/nanda-mov-1.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Versión celular de Nanda — Papel aluminio profesional"></div>
+        </div>
+        <div class="caso__txt">
+          <p class="caso__rubro"><b class="caso__badge">E-commerce</b> Marca de producto · Venta por WhatsApp</p>
+          <h3>Nanda — Papel aluminio profesional</h3>
+          <p>Web de marca con productos en 3D, calculadora de ahorro y pedido directo por WhatsApp. Pensada para estilistas y salones.</p>
+          <ul class="caso__tags"><li>Calculadora de ahorro</li><li>5 colores</li><li>Pedido por WhatsApp</li></ul>
+          <img class="caso__det" src="assets/img/portafolio/nanda-pc-2.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Detalle de secciones de Nanda — Papel aluminio profesional">
+        </div>
+      </article>
+      <article class="caso rv" data-cat="empresa">
         <div class="caso__vis">
           <div class="caso__pc"><div class="caso__bar"><i></i><i></i><i></i></div><img src="assets/img/portafolio/kenza-pc-1.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Página principal de Kenza Group, consultoría QHSE"></div>
           <div class="caso__mov"><img src="assets/img/portafolio/kenza-mov-1.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Versión celular de Kenza Group"></div>
@@ -318,33 +350,7 @@
           <img class="caso__det" src="assets/img/portafolio/kenza-pc-2.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Detalle de secciones de Kenza Group">
         </div>
       </article>
-      <article class="caso rv">
-        <div class="caso__vis">
-          <div class="caso__pc"><div class="caso__bar"><i></i><i></i><i></i></div><img src="assets/img/portafolio/rr-pc-1.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Página principal de Renos y Reyes, escapularios navideños"></div>
-          <div class="caso__mov"><img src="assets/img/portafolio/rr-mov-1.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Versión celular de Renos y Reyes"></div>
-        </div>
-        <div class="caso__txt">
-          <p class="caso__rubro">Tienda · Escapularios navideños</p>
-          <h3>Renos y Reyes</h3>
-          <p>Tienda navideña con modelos de pieza única, reseñas y pedido directo por WhatsApp, pensada para campañas de temporada.</p>
-          <ul class="caso__tags"><li>Catálogo de piezas únicas</li><li>Pago con Yape o Plin</li><li>Pedido por WhatsApp</li></ul>
-          <img class="caso__det" src="assets/img/portafolio/rr-pc-2.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Detalle de secciones de Renos y Reyes">
-        </div>
-      </article>
-      <article class="caso rv">
-        <div class="caso__vis">
-          <div class="caso__pc"><div class="caso__bar"><i></i><i></i><i></i></div><img src="assets/img/portafolio/nanda-pc-1.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Página principal de Nanda, papel aluminio profesional para mechas"></div>
-          <div class="caso__mov"><img src="assets/img/portafolio/nanda-mov-1.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Versión celular de Nanda — Papel aluminio profesional"></div>
-        </div>
-        <div class="caso__txt">
-          <p class="caso__rubro">Marca de producto · Venta por WhatsApp</p>
-          <h3>Nanda — Papel aluminio profesional</h3>
-          <p>Web de marca con productos en 3D, calculadora de ahorro y pedido directo por WhatsApp. Pensada para estilistas y salones.</p>
-          <ul class="caso__tags"><li>Calculadora de ahorro</li><li>5 colores</li><li>Pedido por WhatsApp</li></ul>
-          <img class="caso__det" src="assets/img/portafolio/nanda-pc-2.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Detalle de secciones de Nanda — Papel aluminio profesional">
-        </div>
-      </article>
-      <article class="caso rv">
+      <article class="caso rv" data-cat="empresa">
         <div class="caso__vis">
           <div class="caso__pc"><div class="caso__bar"><i></i><i></i><i></i></div><img src="assets/img/portafolio/abicera-pc-1.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Página principal de Gráfica Abicera, servicios gráficos"></div>
           <div class="caso__mov"><img src="assets/img/portafolio/abicera-mov-1.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Versión celular de Gráfica Abicera"></div>
@@ -357,7 +363,7 @@
           <img class="caso__det" src="assets/img/portafolio/abicera-pc-2.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Detalle de secciones de Gráfica Abicera">
         </div>
       </article>
-      <article class="caso rv">
+      <article class="caso rv" data-cat="empresa">
         <div class="caso__vis">
           <div class="caso__pc"><div class="caso__bar"><i></i><i></i><i></i></div><img src="assets/img/portafolio/afg-pc-1.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Página principal de AFG System, recarga y venta de extintores"></div>
           <div class="caso__mov"><img src="assets/img/portafolio/afg-mov-1.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Versión celular de AFG System"></div>
@@ -389,47 +395,56 @@
 
     <div class="svc-grid">
       <article class="svc rv">
-        <span class="svc__n">01</span>
+        <div class="svc__top"><span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span class="svc__n">01</span></div>
         <h3>Landing que convierte</h3>
         <p>Una página clara, rápida y pensada para el celular que convierte visitas en contactos, con formulario y botón de WhatsApp.</p>
         <p class="svc__meta"><span class="svc__chip">Desde S/ 500</span>Entrega en 2 a 5 días</p>
         <a class="svc__link" href="#contacto" data-wa="Hola Optika Digital, me interesa una landing page para mi negocio." data-ev="cta_servicio_landing">Hablemos <svg><use href="#i-arrow"/></svg></a>
       </article>
-
       <article class="svc svc--star rv">
-        <span class="svc__n">02</span>
+        <div class="svc__top"><span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16z"/></svg></span><span class="svc__n">02</span></div>
         <h3>Web Premium con IA</h3>
         <p>Tu web con un asistente que atiende a tus visitantes y un diagnóstico que te deja sus datos de contacto, las 24 horas del día.</p>
         <p class="svc__meta"><span class="svc__chip svc__chip--star">La más pedida</span>Entrega en 7 a 10 días</p>
         <a class="svc__link" href="#contacto" data-wa="Hola Optika Digital, me interesa la Web Premium con IA. ¿Me cuentan más?" data-ev="cta_servicio_premium">Hablemos <svg><use href="#i-arrow"/></svg></a>
       </article>
-
+      <article class="svc svc--star rv">
+        <div class="svc__top"><span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></span><span class="svc__n">03</span></div>
+        <h3>Tienda online</h3>
+        <p>E-commerce con catálogo claro, fotos que venden y pedido por WhatsApp o pago online, para que tus clientes compren desde el celular.</p>
+        <p class="svc__meta"><span class="svc__chip svc__chip--star">Para vender</span>Se cotiza según tu catálogo</p>
+        <a class="svc__link" href="#contacto" data-wa="Hola Optika Digital, me interesa una tienda online para mi negocio." data-ev="cta_servicio_ecommerce">Hablemos <svg><use href="#i-arrow"/></svg></a>
+      </article>
       <article class="svc rv">
-        <span class="svc__n">03</span>
+        <div class="svc__top"><span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/></svg></span><span class="svc__n">04</span></div>
         <h3>Web corporativa</h3>
         <p>Varias páginas, una por cada servicio, con estructura SEO para que te encuentren en Google y transmitas confianza.</p>
         <p class="svc__meta">Entrega en 10 a 15 días</p>
         <a class="svc__link" href="#contacto" data-wa="Hola Optika Digital, me interesa una web corporativa. ¿Me cuentan más?" data-ev="cta_servicio_corporativa">Hablemos <svg><use href="#i-arrow"/></svg></a>
       </article>
-
       <article class="svc rv">
-        <span class="svc__n">04</span>
+        <div class="svc__top"><span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span><span class="svc__n">05</span></div>
+        <h3>Asistente IA para WhatsApp y web</h3>
+        <p>Un asistente que responde a tus clientes, califica sus consultas y te pasa los datos, sin que estés pegado al teléfono.</p>
+        <p class="svc__meta">Se cotiza según tu negocio</p>
+        <a class="svc__link" href="#contacto" data-wa="Hola Optika Digital, me interesa un asistente con IA para mi negocio." data-ev="cta_servicio_asistente">Hablemos <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="svc rv">
+        <div class="svc__top"><span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M8.5 11l2 2 3.5-4"/></svg></span><span class="svc__n">06</span></div>
         <h3>Auditoría Digital 360</h3>
-        <p>Revisamos el SEO, la experiencia y la conversión de tu web actual y te damos un plan de acción priorizado. Tu primera auditoría inicial es gratis.</p>
+        <p>Revisamos el SEO, la experiencia y la conversión de tu web actual y te damos un plan de acción priorizado.</p>
         <p class="svc__meta"><span class="svc__chip svc__chip--star">Primera gratis</span>Con informe y plan de acción</p>
         <a class="svc__link" href="#diagnostico" data-ev="cta_servicio_auditoria">Pedir mi auditoría gratis <svg><use href="#i-arrow"/></svg></a>
       </article>
-
       <article class="svc rv">
-        <span class="svc__n">05</span>
+        <div class="svc__top"><span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span class="svc__n">07</span></div>
         <h3>SEO y publicidad en Google</h3>
         <p>Para que tus clientes te encuentren cuando buscan lo que ofreces: SEO técnico y local, y campañas de publicidad en Google.</p>
         <p class="svc__meta">Se cotiza según tu negocio</p>
         <a class="svc__link" href="#contacto" data-wa="Hola Optika Digital, me interesa el SEO y la publicidad en Google para mi negocio." data-ev="cta_servicio_seo">Hablemos <svg><use href="#i-arrow"/></svg></a>
       </article>
-
       <article class="svc rv">
-        <span class="svc__n">06</span>
+        <div class="svc__top"><span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg></span><span class="svc__n">08</span></div>
         <h3>Mantenimiento y soporte</h3>
         <p>Hosting, cambios menores y SEO local cada mes, para que tu web siga al día sin que tengas que preocuparte.</p>
         <p class="svc__meta">Opcional y mensual</p>
@@ -808,7 +823,7 @@
   <a class="chat__wa" href="#contacto" data-wa="Hola Optika Digital, estuve conversando con su asistente y quiero una cotización." data-ev="cta_chat_whatsapp"><svg><use href="#i-wa"/></svg>Hablar con una persona por WhatsApp</a>
 </section>
 
-<script src="assets/js/config.js?v=14"></script>
-<script src="assets/js/main.js?v=14" defer></script>
+<script src="assets/js/config.js?v=15"></script>
+<script src="assets/js/main.js?v=15" defer></script>
 </body>
 </html>
