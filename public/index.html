@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Montserrat:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=16">
+<link rel="stylesheet" href="assets/css/styles.css?v=17">
 <script src="assets/js/boot.js"></script>
 
 <script type="application/ld+json">
@@ -729,8 +729,9 @@
     <header class="sec__head sec__head--left rv">
       <p class="eyebrow">Preguntas frecuentes</p>
       <h2 class="h-lg">Resolvemos tus dudas <em class="serif lime">antes de empezar</em></h2>
-      <p class="lead">¿No encuentras la tuya? Pregúntale a nuestro asistente o escríbenos.</p>
-      <button class="btn btn--ghost" type="button" data-open-chat data-ev="cta_faq_chat"><svg><use href="#i-chat"/></svg>Preguntar al asistente</button>
+      <p class="lead" data-chat-off>¿No encuentras la tuya? <a class="lead__wa" href="#contacto" data-wa="Hola Optika Digital, quiero información sobre sus servicios." data-ev="cta_faq_whatsapp">Escríbenos por WhatsApp.</a></p>
+      <p class="lead" data-chat-on hidden>¿No encuentras la tuya? Pregúntale a nuestro asistente o escríbenos.</p>
+      <button class="btn btn--ghost" type="button" data-open-chat data-chat-on hidden data-ev="cta_faq_chat"><svg><use href="#i-chat"/></svg>Preguntar al asistente</button>
     </header>
     <div class="faq__list rv">
       <details><summary>¿Cuánto cuesta una web y cómo se paga?<svg><use href="#i-plus"/></svg></summary><p>Una landing parte desde S/ 500. Las webs con IA y las webs corporativas se cotizan según lo que tu negocio necesita, y siempre recibes una propuesta clara y por escrito antes de empezar. La forma de pago se acuerda en esa propuesta.</p></details>
@@ -807,7 +808,7 @@
 
 <!-- ============ FLOTANTES ============ -->
 <a class="fab fab--wa" href="#contacto" data-wa="Hola Optika Digital, quiero información sobre sus servicios." data-ev="cta_flotante_whatsapp" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
-<button class="fab fab--chat" id="chatBtn" type="button" aria-label="Abrir asistente" aria-expanded="false" aria-controls="chat" data-ev="chat_abrir"><svg><use href="#i-spark"/></svg><span>Asistente IA</span></button>
+<button class="fab fab--chat" id="chatBtn" type="button" hidden aria-label="Abrir asistente" aria-expanded="false" aria-controls="chat" data-ev="chat_abrir"><svg><use href="#i-spark"/></svg><span>Asistente IA</span></button>
 
 <section class="chat" id="chat" role="dialog" aria-label="Asistente de Optika Digital" hidden>
   <header class="chat__head">
@@ -830,7 +831,7 @@
   <a class="chat__wa" href="#contacto" data-wa="Hola Optika Digital, estuve conversando con su asistente y quiero una cotización." data-ev="cta_chat_whatsapp"><svg><use href="#i-wa"/></svg>Hablar con una persona por WhatsApp</a>
 </section>
 
-<script src="assets/js/config.js?v=16"></script>
-<script src="assets/js/main.js?v=16" defer></script>
+<script src="assets/js/config.js?v=17"></script>
+<script src="assets/js/main.js?v=17" defer></script>
 </body>
 </html>

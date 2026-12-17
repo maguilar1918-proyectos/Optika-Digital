@@ -562,8 +562,13 @@
   }
 
   /* ---------- Asistente de chat (conectado al agente de n8n) ---------- */
-  const chat = $("#chat");
+  // CHAT_ENABLED (config.js): con false no se muestra ni se ejecuta nada del chat, y no hay llamadas al webhook.
+  const CHAT_ON = typeof CHAT_ENABLED !== "undefined" && CHAT_ENABLED === true;
+  $$("[data-chat-on]").forEach((e) => { e.hidden = !CHAT_ON; });
+  $$("[data-chat-off]").forEach((e) => { e.hidden = CHAT_ON; });
+  const chat = CHAT_ON ? $("#chat") : null;
   if (chat) {
+    $("#chatBtn").hidden = false;
     const btn = $("#chatBtn"), log = $("#chatLog"), form = $("#chatForm"), input = $("#chatIn"), sugs = $("#chatSugs");
     let ocupado = false, saludado = false;
 

@@ -811,6 +811,9 @@ figure.testi { margin: 0; }
 .caso[hidden] { display: none; }
 .caso__badge { display: inline-block; margin-right: 6px; padding: 3px 9px; border-radius: 999px; background: #f59e0b; color: #111827; font-weight: 600; letter-spacing: .06em; }
 
+.faq .lead a.lead__wa { color: #b45309; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.faq .lead a.lead__wa:hover { color: #92400e; }
+
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

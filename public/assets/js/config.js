@@ -1,4 +1,9 @@
 /* Datos del negocio: edita SOLO este archivo para cambiar contacto y medición. */
+
+// Interruptor del asistente de chat IA. false = no se muestra ni se carga (botón flotante, panel,
+// textos del chat en preguntas frecuentes y en privacidad, ni llamadas al webhook de n8n).
+// true = vuelve a funcionar igual que antes. Después de cambiarlo, sube el cambio y ya.
+const CHAT_ENABLED = false;
 window.ED_CONFIG = {
   whatsapp: "51995657135",        // Número con código de país, sin + ni espacios
   whatsappVisible: "995 657 135", // Cómo se muestra el número en el botón de contacto
